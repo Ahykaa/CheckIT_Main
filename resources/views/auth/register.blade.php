@@ -127,8 +127,8 @@
 
                                 <div class="form-group">
                                     <input id="email" type="email"
-                                        class="form-control form-control-user @error('email') is-invalid @enderror" name="email"
-                                        value="{{ old('email') }}" required autocomplete="email"
+                                        class="form-control form-control-user @error('email') is-invalid @enderror"
+                                        name="email" value="{{ old('email') }}" required autocomplete="email"
                                         placeholder="Email Address*">
                                     @error('email')
                                         <span class="invalid-feedback" role="alert">
@@ -139,7 +139,10 @@
 
                                 <div class="form-group row">
                                     <div class="col-sm-6 mb-3 mb-sm-0">
-                                        <input id="password" type="password" class="form-control form-control-user @error('password') is-invalid @enderror" name="password" required autocomplete="new-password" placeholder="Password*">
+                                        <input id="password" type="password"
+                                            class="form-control form-control-user @error('password') is-invalid @enderror"
+                                            name="password" required autocomplete="new-password"
+                                            placeholder="Password*">
                                         @error('password')
                                             <span class="invalid-feedback" role="alert">
                                                 <strong>{{ $message }}</strong>
@@ -148,67 +151,158 @@
                                     </div>
 
                                     <div class="col-sm-6 mb-3 mb-sm-0">
-                                        <input id="password-confirm" type="password" class="form-control form-control-user" name="password_confirmation" required autocomplete="new-password" placeholder="Confirm Password*">
+                                        <input id="password-confirm" type="password"
+                                            class="form-control form-control-user" name="password_confirmation"
+                                            required autocomplete="new-password" placeholder="Confirm Password*">
                                     </div>
                                 </div>
 
-                            <div class="form-group row">
-                                <div class="col-sm-6 mb-3 mb-sm-0">
-                                    <input type="text" class="form-control form-control-user" id="department"
-                                        name="department" required placeholder="Department*">
+                                <div class="form-group row">
+                                    <div class="col-sm-3 mb- mb-sm-0">
+                                        <select
+                                            class="form-select form-control-user @error('yrlvl') is-invalid @enderror"
+                                            name="yrlvl" required id="yrlvl" aria-label="yrlvl">
+                                            <option value="" selected disabled>Year Level*</option>
+                                            <option value="1st">1st Year</option>
+                                            <option value="2nd">2nd Year</option>
+                                            <option value="3rd">3rd Year</option>
+                                            <option value="4th">4th Year</option>
+                                        </select>
+                                        @error('yrlvl')
+                                            <span class="invalid-feedback" role="alert">
+                                                <strong>{{ $message }}</strong>
+                                            </span>
+                                        @enderror
+                                    </div>
 
-                                    @error('department')
-                                        <span class="invalid-feedback" role="alert">
-                                            <strong>{{ $message }}</strong>
-                                        </span>
-                                    @enderror
+                                    <div class="col-sm-5 mb-3 mb-sm-0">
+                                        <select class="form-select form-control-user" id="department_name"
+                                            name="department_name" required>
+                                            <option value="" selected disabled>Select Department*</option>
+                                            @foreach ($departments as $department)
+                                                <option value="{{ $department->id }}">{{ $department->deptName }}
+                                                </option>
+                                            @endforeach
+                                        </select>
+                                        @error('department_name')
+                                            <span class="invalid-feedback" role="alert">
+                                                <strong>{{ $message }}</strong>
+                                            </span>
+                                        @enderror
+                                    </div>
+
+                                    <div class="col-sm-4 mb-3 mb-sm-0">
+                                        <select
+                                            class="form-select form-control-user course-select @error('course_name') is-invalid @enderror"
+                                            name="course_name" required id="course_name">
+                                            <option value="" selected disabled>Select Course*</option>
+                                            @foreach ($courses as $course)
+                                                <option value="{{ $course->id }}"
+                                                    data-department="{{ $course->department_id }}">
+                                                    {{ $course->courseName }}</option>
+                                            @endforeach
+                                        </select>
+                                        @error('course_name')
+                                            <span class="invalid-feedback" role="alert">
+                                                <strong>{{ $message }}</strong>
+                                            </span>
+                                        @enderror
+                                    </div>
+                                </div>
+                                    <button type="submit" class="btn btn-primary btn-user btn-block">
+                                        {{ __('register') }}
+                                    </button>
+
+
+                            </form>
+                            <hr>
+                            <div class="text-center">
+                                <a class="small" href="forgot-password.html">Forgot Password?</a>
                             </div>
-
-                            <div class="col-sm-6 mb-3 mb-sm-0">
-                                <input type="text"
-                                    class="form-control form-control-user @error('course') is-invalid @enderror"
-                                    name="course" required id="course" placeholder="Course*">
-                                @error('course')
-                                    <span class="invalid-feedback" role="alert">
-                                        <strong>{{ $message }}</strong>
-                                    </span>
-                                @enderror
+                            <div class="text-center">
+                                <a class="small" href={{ __('login') }}>Already have an account? Login!</a>
                             </div>
-                        </div>
-
-                        <button type="submit" class="btn btn-primary btn-user btn-block">
-                            {{ __('register') }}
-                        </button>
-                        
-
-                        </form>
-                        <hr>
-                        <div class="text-center">
-                            <a class="small" href="forgot-password.html">Forgot Password?</a>
-                        </div>
-                        <div class="text-center">
-                            <a class="small" href={{ __('login') }}>Already have an account? Login!</a>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
-    </div>
 
     </div>
+
+    <script>
+        // Get the department select element
+        const departmentSelect = document.querySelector('#department_name');
+
+        // Get the course select element
+        const courseSelect = document.querySelector('#course_name');
+
+        // Disable course select until a department is selected
+        courseSelect.disabled = true;
+
+        // Listen for changes to the department select element
+        departmentSelect.addEventListener('change', () => {
+            // Get the selected department id
+            const departmentId = departmentSelect.value;
+
+            // Filter the course options by department id
+            const filteredCourses = [...courseSelect.options].filter((option) => {
+                return option.getAttribute('data-department') === departmentId || option.value === '';
+            });
+
+            // Clear the current course options
+            courseSelect.innerHTML = '';
+
+            // Add the filtered course options to the select element
+            filteredCourses.forEach((option) => {
+                courseSelect.appendChild(option);
+            });
+
+            // Enable course select
+            courseSelect.disabled = false;
+        });
+
+        // Listen for changes to the course select element
+        courseSelect.addEventListener('change', () => {
+            // If the user re-selects the department, update the course options
+            const departmentId = departmentSelect.value;
+            const filteredCourses = [...courseSelect.options].filter((option) => {
+                return option.getAttribute('data-department') === departmentId || option.value === '';
+            });
+            courseSelect.innerHTML = '';
+            filteredCourses.forEach((option) => {
+                courseSelect.appendChild(option);
+            });
+        });
+    </script>
+
+
 
 
 
     <!-- Bootstrap core JavaScript-->
     <script src="vendor/jquery/jquery.min.js"></script>
-    <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="vendor/bootstrap/js/bootstrap.bundle.min.js">
+        < />
 
-    <!-- Core plugin JavaScript-->
-    <script src="vendor/jquery-easing/jquery.easing.min.js"></script>
+        <
+        !--Core plugin JavaScript-- >
+        <
+        script src = "vendor/jquery-easing/jquery.easing.min.js" >
+            <
+            />
 
-    <!-- Custom scripts for all pages-->
-    <script src="js/sb-admin-2.min.js"></script>
+            <
+            !--Custom scripts
+        for all pages-- >
+        <
+        script
+        script src = "js/sb-admin-2.min.js" >
+            <
+            />
 
-</body>
+            <
+            /body>
 
-</html>
+            <
+            /html>

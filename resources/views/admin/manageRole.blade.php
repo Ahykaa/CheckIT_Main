@@ -66,7 +66,6 @@
                     <i class="fas fa-fw fa-cog"></i>
                     <span>Manage User</span>
                 </a>
-
             </li>
 
             <!-- Nav Item - Utilities Collapse Menu -->
@@ -78,9 +77,16 @@
             </li>
 
             <li class="nav-item">
+                <a class="nav-link collapsed" href="departmentCourse">
+                    <i class="fas fa-fw fa-wrench"></i>
+                    <span>Department & Course</span>
+                </a>
+            </li>
+
+            <li class="nav-item">
                 <a class="nav-link collapsed" href="#">
                     <i class="fas fa-fw fa-history"></i>
-                    <span>Logs</span>
+                    <span>Activity Log</span>
                 </a>
             </li>
 
@@ -89,7 +95,7 @@
 
             <!-- Heading -->
             <div class="sidebar-heading">
-                Activity Log
+                Activity
             </div>
 
             <!-- Nav Item - Pages Collapse Menu -->
@@ -235,47 +241,49 @@
                                         <h5 class="m-0 font-weight-bold bc-green">Edit Admin Account</h5>
                                     </div>
                                     <form action="">
-                                        <div class="form-group row">
-                                            <div class="col-sm-6 mb-3 mb-sm-0">
-                                                <input type="text" class="form-control form-control-user"
-                                                    id="userFname" placeholder="First Name">
+                                        <div class="card-body">
+                                            <div class="form-group row">
+                                                <div class="col-sm-6 mb-3 mb-sm-0">
+                                                    <input type="text" class="form-control form-control-user"
+                                                        id="userFname" placeholder="First Name">
+                                                </div>
+                                                <div class="col-sm-6 mb-3 mb-sm-0">
+                                                    <input type="text" class="form-control form-control-user"
+                                                        id="userLname" placeholder="Last Name">
+                                                </div>
                                             </div>
-                                            <div class="col-sm-6 mb-3 mb-sm-0">
-                                                <input type="text" class="form-control form-control-user"
-                                                    id="userLname" placeholder="Last Name">
-                                            </div>
-                                        </div>
 
-                                        <div class="form-group row">
-                                            <div class="col">
-                                                <input type="email" class="form-control form-control-user"
-                                                    id="userEmail" placeholder="Email Address">
+                                            <div class="form-group row">
+                                                <div class="col">
+                                                    <input type="email" class="form-control form-control-user"
+                                                        id="userEmail" placeholder="Email Address">
+                                                </div>
                                             </div>
-                                        </div>
 
-                                        <div class="form-group row">
-                                            <div class="col-sm-6 mb-3 mb-sm-0">
-                                                <input type="text" class="form-control form-control-user"
-                                                    id="userDepartment" placeholder="Department">
+                                            <div class="form-group row">
+                                                <div class="col-sm-6 mb-3 mb-sm-0">
+                                                    <input type="text" class="form-control form-control-user"
+                                                        id="userDepartment" placeholder="Department">
+                                                </div>
+                                                <div class="col-sm-6 mb-3 mb-sm-0">
+                                                    <input type="text" class="form-control form-control-user"
+                                                        id="userCourse" placeholder="Course">
+                                                </div>
                                             </div>
-                                            <div class="col-sm-6 mb-3 mb-sm-0">
-                                                <input type="text" class="form-control form-control-user"
-                                                    id="userCourse" placeholder="Course">
-                                            </div>
-                                        </div>
 
-                                        <div class="form-group row">
-                                            <div class="col-sm-6 mb-3 mb-sm-0">
-                                                <select
-                                                    class="form-control form-control-user @error('gender') is-invalid @enderror"
-                                                    name="gender" required id="userPosition" aria-label="Gender">
-                                                    <option value="" selected disabled>Select Position</option>
-                                                    <option value="president">President</option>
-                                                    <option value="treasurer">Treasurer</option>
-                                                    <option value="auditor">Auditor</option>
-                                                    <option value="other">Other SSC Position</option>
-                                                </select>
-                                            </div>
+                                            <div class="form-group row">
+                                                <div class="col-sm-6 mb-3 mb-sm-0">
+                                                    <select
+                                                        class="form-control form-control-user @error('gender') is-invalid @enderror"
+                                                        name="gender" required id="userPosition" aria-label="Gender">
+                                                        <option value="" selected disabled>Select Position</option>
+                                                        <option value="president">President</option>
+                                                        <option value="treasurer">Treasurer</option>
+                                                        <option value="auditor">Auditor</option>
+                                                        <option value="other">Other SSC Position</option>
+                                                    </select>
+                                                </div>
+
                                         </div>
                                         
                                             
@@ -285,7 +293,7 @@
                                                 <a href="#" class="btn btn-cancel btn-user btn-block">
                                                     Cancel
                                                 </a>
-                                            
+                                            </div>     
                                     </form>
                                 </div>
 

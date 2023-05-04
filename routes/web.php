@@ -1,17 +1,12 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Auth\LoginController;
+use App\Http\Controllers\HomeController;
+use App\Http\Controllers\ManageUserController;
+use App\Http\Controllers\DepartmentController;
+use App\Http\Controllers\CourseController;
 
-/*
-|--------------------------------------------------------------------------
-| Web Routes
-|--------------------------------------------------------------------------
-|
-| Here is where you can register web routes for your application. These
-| routes are loaded by the RouteServiceProvider within a group which
-| contains the "web" middleware group. Now create something great!
-|
-*/
 
 Route::get('/', function () {
     return view('welcome');
@@ -19,10 +14,18 @@ Route::get('/', function () {
 
 Auth::routes();
 
-Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
-Route::get('manageUser', function() {
-    return view('admin/manageUser');
-});
+Route::post('/logout', [LoginController::class, 'logout'])->name('logout');
+
+
+Route::get('/home', [HomeController::class, 'index'])->name('home');
+Route::get('manageUser', [ManageUserController::class, 'index'])->name('manageUsers');
 Route::get('manageRole', function() {
     return view('admin/manageRole');
 });
+
+Route::get('departmentCourse', [DepartmentController::class, 'index'])->name('departmentCourse');
+Route::post('departmentCourse', [DepartmentController::class, 'create'])->name('department.create');
+
+Route::get('course', [CourseController::class, 'index'])->name('course');
+Route::post('addCourse', [CourseController::class, 'create'])->name('addCourse');
+

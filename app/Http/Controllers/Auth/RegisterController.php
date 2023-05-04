@@ -9,6 +9,9 @@ use Illuminate\Foundation\Auth\RegistersUsers;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Http\Request;
+use App\Models\Department;
+use App\Models\Course;
+
 
 class RegisterController extends Controller
 {
@@ -59,8 +62,9 @@ class RegisterController extends Controller
             'idNum' => ['required', 'string', 'regex:/[89]\d{5}/'],
             'email' => ['required', 'string', 'max:255', 'unique:users'],
             'password' => ['required', 'string', 'min:8', 'confirmed'],
-            'department' => ['required', 'string','max:255'],
-            'course' => ['required', 'string','max:255'],
+            'yrlvl' => ['required', 'string', 'in:1st,2nd,3rd,4th'],
+            'department_name' => ['required', 'string'],
+            'course_name' => ['required', 'string'],
         ]);
     }
 
@@ -81,8 +85,17 @@ class RegisterController extends Controller
             'idNum' => $request['idNum'],
             'email' => $request['email'],
             'password' => Hash::make($request['password']),
-            'department' => $request['department'],
-            'course' => $request['course'],
+            'yrlvl' => $request['yrlvl'],
+            'department_name' => $request['department_name'],
+            'course_name' => $request['course_name'],
         ]);
     }
+    public function showRegistrationForm()
+{
+    $departments = Department::all();
+    $courses = Course::all();
+
+    return view('auth.register', compact('departments', 'courses'));
+}
+
 }

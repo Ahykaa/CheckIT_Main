@@ -78,9 +78,15 @@
             </li>
 
             <li class="nav-item">
+                <a class="nav-link collapsed" href="departmentCourse">
+                    <i class="fas fa-fw fa-wrench"></i>
+                    <span>Department & Course</span>
+                </a>
+            </li>
+            <li class="nav-item">
                 <a class="nav-link collapsed" href="#">
                     <i class="fas fa-fw fa-history"></i>
-                    <span>Logs</span>
+                    <span>Activity Log</span>
                 </a>
             </li>
 
@@ -89,7 +95,7 @@
 
             <!-- Heading -->
             <div class="sidebar-heading">
-                Activity Log
+                Activity
             </div>
 
             <!-- Nav Item - Pages Collapse Menu -->

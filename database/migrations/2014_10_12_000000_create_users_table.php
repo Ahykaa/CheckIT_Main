@@ -24,8 +24,9 @@ return new class extends Migration
             $table->timestamp('email_verified_at')->nullable();
             $table->string('password');
             $table->string('gender');
-            $table->string('department');
-            $table->string('course');
+            $table->string('yrlvl');
+            $table->string('department_name');
+            $table->string('course_name');
             $table->rememberToken();
             $table->timestamps();
         });

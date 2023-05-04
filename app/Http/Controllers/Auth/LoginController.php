@@ -5,6 +5,9 @@ namespace App\Http\Controllers\Auth;
 use App\Http\Controllers\Controller;
 use App\Providers\RouteServiceProvider;
 use Illuminate\Foundation\Auth\AuthenticatesUsers;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+
 
 class LoginController extends Controller
 {
@@ -20,6 +23,34 @@ class LoginController extends Controller
     */
 
     use AuthenticatesUsers;
+
+    public function username()
+    {
+        return 'idNum';
+    }
+
+    public function login(Request $request)
+    {
+        $credentials = $request->only('idNum', 'password');
+
+        if (Auth::attempt(['idNum' => $request->idNum, 'password' => $request->password])) {
+            // authentication passed
+            return redirect()->intended('home');
+        }
+
+        return back()->withErrors([
+            'idNum' => 'The provided credentials do not match our records.',
+        ]);
+    }
+
+    public function logout(Request $request)
+    {
+        $this->guard()->logout();
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
+        return redirect('/');
+    }
+
 
     /**
      * Where to redirect users after login.

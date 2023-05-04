@@ -23,11 +23,12 @@
     <!-- Custom styles for this template-->
     <link href="css/styles2.css" rel="stylesheet">
 
-    <!-- Custom styles for this page -->
-    <link href="vendor/datatables/dataTables.bootstrap4.min.css" rel="stylesheet">
 
     {{-- Boostrap Icons --}}
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.5.0/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- Custom styles for this page -->
+    <link href="{{ asset('vendor/datatables/dataTables.bootstrap4.min.css') }}" rel="stylesheet">
 
 </head>
 
@@ -84,9 +85,16 @@
             </li>
 
             <li class="nav-item">
+                <a class="nav-link collapsed" href="departmentCourse">
+                    <i class="fas fa-fw fa-wrench"></i>
+                    <span>Department & Course</span>
+                </a>
+            </li>
+
+            <li class="nav-item">
                 <a class="nav-link collapsed" href="#">
                     <i class="fas fa-fw fa-history"></i>
-                    <span>Logs</span>
+                    <span>Activity Log</span>
                 </a>
             </li>
 
@@ -95,7 +103,7 @@
 
             <!-- Heading -->
             <div class="sidebar-heading">
-                Activity Log
+                Activity
             </div>
 
             <!-- Nav Item - Pages Collapse Menu -->
@@ -214,6 +222,8 @@
 
                 </nav>
                 <!-- End of Topbar -->
+
+
                 <div class="container-fluid">
                     <div class="d-sm-flex align-items-center justify-content-between mb-4">
                         <h1 class="h3 mb-0 text-gray-800">Manage User</h1>
@@ -230,49 +240,52 @@
                                         <tr>
                                             <th>Name</th>
                                             <th>Year Level</th>
-                                            <th>Course</th>
                                             <th>Department</th>
+                                            <th>Course</th>
                                             <th>Action</th>
                                         </tr>
                                     </thead>
-
                                     <tbody>
+                                        @foreach ($users as $user)
+                                            <tr>
+                                                <td class="small-name">{{ $user->firstName }} {{ $user->lastName }}
+                                                </td>
+                                                <td>{{ $user->yrlvl }}</td>
+                                                <td>{{ $user->department->deptName }}</td>
+                                                <!-- Retrieve the related Department model instance using the department() relationship method -->
+                                                <td>{{ $user->course->courseName }}</td>
+                                                <td>
+                                                    <a href="#" class="btn btn-primary btn-icon-split">
+                                                        <span class="icon text-white-50">
+                                                            <i class="bi bi-view-list"></i>
+                                                        </span>
+                                                        <span class="text">View</span>
+                                                    </a>
 
-                                        <tr>
-                                            <td>Aica Patino</td>
-                                            <td>3rd Year</td>
-                                            <td>BSIT</td>
-                                            <td>Department</td>
-                                            <td>
-                                                <a href="#" class="btn btn-primary btn-icon-split">
-                                                    <span class="icon text-white-50">
-                                                        <i class="bi bi-view-list"></i>
-                                                    </span>
-                                                    <span class="text">View</span>
-                                                </a>
-                                                
-                                                <a href="#" class="btn btn-cancel btn-icon-split">
-                                                    <span class="icon text-white-50">
-                                                        <i class="bi bi-pencil-square"></i>
-                                                    </span>
-                                                    <span class="text">Edit</span>
-                                                </a>
-                                                
-                                                <a href="#" class="btn btn-danger btn-icon-split">
-                                                    <span class="icon text-white-50">
-                                                        <i class="bi bi-trash-fill"></i>
-                                                    </span>
-                                                    <span class="text">Delete</span>
-                                                </a>
-                                            </td>
-                                        </tr>
+                                                    <a href="#" class="btn btn-cancel btn-icon-split">
+                                                        <span class="icon text-white-50">
+                                                            <i class="bi bi-pencil-square"></i>
+                                                        </span>
+                                                        <span class="text">Edit</span>
+                                                    </a>
+
+                                                    <a href="#" class="btn btn-danger btn-icon-split">
+                                                        <span class="icon text-white-50">
+                                                            <i class="bi bi-trash-fill"></i>
+                                                        </span>
+                                                        <span class="text">Delete</span>
+                                                    </a>
+                                                </td>
+                                            </tr>
+                                        @endforeach
                                     </tbody>
                                 </table>
                             </div>
                         </div>
+
                     </div>
                 </div>
-                <!-- Begin Page Content -->
+
 
                 <!-- /.container-fluid -->
 
@@ -335,11 +348,13 @@
     <script src="{{ asset('js/sb-admin-2.min.js') }}"></script>
 
     <!-- Page level plugins -->
-    <script src="{{ asset('vendor/chart.js/Chart.min.js') }}"></script>
+    <script src="{{ asset('vendor/datatables/jquery.dataTables.min.js') }}"></script>
+    <script src="{{ asset('vendor/datatables/dataTables.bootstrap4.min.js') }}"></script>
+
 
     <!-- Page level custom scripts -->
-    <script src="{{ asset('js/demo/chart-area-demo.js') }}"></script>
-    <script src="{{ asset('js/demo/chart-pie-demo.js') }}"></script>
+    <script src="{{ asset('js/demo/datatables-demo.js') }}"></script>
+
 
 </body>
 

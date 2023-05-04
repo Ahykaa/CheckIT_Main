@@ -51,12 +51,12 @@
                                     <form method="POST" action="{{ route('login') }}" class="user">
                                         @csrf
                                         <div class="form-group">
-                                            <input type="email"
-                                                class="form-control form-control-user @error('email') is-invalid @enderror"
-                                                name="email" value="{{ old('email') }}" required autocomplete="email"
-                                                autofocus id="email" aria-describedby="emailHelp"
-                                                placeholder="Enter Email Address...">
-                                            @error('email')
+                                            <input type="text"
+                                                class="form-control form-control-user @error('idNum') is-invalid @enderror"
+                                                name="idNum" value="{{ old('idNum') }}" required 
+                                                autofocus id="idNum" aria-describedby="idNumHelp"
+                                                placeholder="School ID Number">
+                                            @error('idNum')
                                                 <span class="invalid-feedback" role="alert">
                                                     <strong>{{ $message }}</strong>
                                                 </span>
