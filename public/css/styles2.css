@@ -1791,7 +1791,13 @@ pre code {
         margin-left: 91.66667%
     }
 }
-
+.btn-group {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin-top: 10px;
+}
 .table {
     width: 100%;
     margin-bottom: 1rem;
@@ -1800,6 +1806,7 @@ pre code {
 
 .table td,
 .table th {
+    width: 15%;
     padding: .75rem;
     vertical-align: top;
     border-top: 1px solid #e3e6f0
@@ -12053,12 +12060,12 @@ a:focus {
 .btn-icon-split .icon {
     background: rgba(0, 0, 0, .15);
     display: inline-block;
-    padding: .375rem .75rem
+    padding: .200rem .30rem
 }
 
 .btn-icon-split .text {
     display: inline-block;
-    padding: .375rem .75rem
+    padding: .255rem .55rem
 }
 
 .btn-group-sm>.btn-icon-split.btn .icon,
@@ -12150,7 +12157,24 @@ a:focus {
         height: calc(20rem - 43px) !important
     }
 }
-
+.back-link-edit {
+    display: flex;
+    align-items: center;
+    color: #65eb99;
+    text-decoration: none;
+    padding-left: 10px;
+}
+    
+.back-link-edit:hover {
+    color: #1da926;
+    text-decoration: none;
+}
+    
+.back-link-edit i {
+    margin-right: 10px;
+    font-size: 30px !important; 
+    margin-top: 5px; 
+}
 .back-link {
     display: flex;
     align-items: center;

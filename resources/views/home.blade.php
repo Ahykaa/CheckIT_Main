@@ -251,22 +251,22 @@
                                 <!-- Card Body -->
                                 <div class="card-body">
                                     <h5 class="m-0 font-weight-bold text-black">Total Student:</h5>
-                                    <h6 class="text-black">1,700</h6>
+                                    <h6 class="text-black">{{ $users->count() }}</h6>
                                 </div>
                                 <hr class="sidebar-divider d-none d-md-block">
                                 <div class="card-body">
                                     <h5 class="m-0 font-weight-bold text-black">School of Nursing:</h5>
-                                    <h6 class="text-black">700</p>
+                                    <h6 class="text-black">{{ $users->where('department_name', 3)->count() }}</p>
                                 </div>
                                 <hr class="sidebar-divider d-none d-md-block">
                                 <div class="card-body">
                                     <h5 class="m-0 font-weight-bold text-black">Allied Health:</h5>
-                                    <h6 class="text-black">600</p>
+                                    <h6 class="text-black">{{ $users->where('department_name', 2)->count() }}</h6>
                                 </div>
                                 <hr class="sidebar-divider d-none d-md-block">
                                 <div class="card-body">
                                     <h5 class="m-0 font-weight-bold text-black">Arts & Sciences and Business Management & Education:</h5>
-                                    <h6 class="text-black">400</h6>
+                                    <h6 class="text-black">{{ $users->where('department_name', 1)->count() }}</h6>
                                 </div>
                             </div>
                         </div>

@@ -194,7 +194,7 @@
                                     <div class="col-sm-4 mb-3 mb-sm-0">
                                         <select
                                             class="form-select form-control-user course-select @error('course_name') is-invalid @enderror"
-                                            name="course_name" required id="course_name">
+                                            name="course_name" required id="course_name" disabled>
                                             <option value="" selected disabled>Select Course*</option>
                                             @foreach ($courses as $course)
                                                 <option value="{{ $course->id }}"
@@ -208,10 +208,11 @@
                                             </span>
                                         @enderror
                                     </div>
+
                                 </div>
-                                    <button type="submit" class="btn btn-primary btn-user btn-block">
-                                        {{ __('register') }}
-                                    </button>
+                                <button type="submit" class="btn btn-primary btn-user btn-block">
+                                    {{ __('register') }}
+                                </button>
 
 
                             </form>
@@ -237,8 +238,8 @@
         // Get the course select element
         const courseSelect = document.querySelector('#course_name');
 
-        // Disable course select until a department is selected
-        courseSelect.disabled = true;
+        // Store the original course options for later use
+        const originalCourses = [...courseSelect.options];
 
         // Listen for changes to the department select element
         departmentSelect.addEventListener('change', () => {
@@ -246,7 +247,7 @@
             const departmentId = departmentSelect.value;
 
             // Filter the course options by department id
-            const filteredCourses = [...courseSelect.options].filter((option) => {
+            const filteredCourses = originalCourses.filter((option) => {
                 return option.getAttribute('data-department') === departmentId || option.value === '';
             });
 
@@ -258,51 +259,26 @@
                 courseSelect.appendChild(option);
             });
 
-            // Enable course select
-            courseSelect.disabled = false;
+            // Enable or disable course select based on whether a department has been selected
+            courseSelect.disabled = departmentId === '';
+
+            // Reset the course select value
+            courseSelect.selectedIndex = 0;
         });
 
-        // Listen for changes to the course select element
-        courseSelect.addEventListener('change', () => {
-            // If the user re-selects the department, update the course options
-            const departmentId = departmentSelect.value;
-            const filteredCourses = [...courseSelect.options].filter((option) => {
-                return option.getAttribute('data-department') === departmentId || option.value === '';
-            });
-            courseSelect.innerHTML = '';
-            filteredCourses.forEach((option) => {
-                courseSelect.appendChild(option);
-            });
-        });
+        // Set the original course options as disabled by default
+        courseSelect.disabled = true;
     </script>
-
-
-
-
-
     <!-- Bootstrap core JavaScript-->
     <script src="vendor/jquery/jquery.min.js"></script>
-    <script src="vendor/bootstrap/js/bootstrap.bundle.min.js">
-        < />
+    <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
 
-        <
-        !--Core plugin JavaScript-- >
-        <
-        script src = "vendor/jquery-easing/jquery.easing.min.js" >
-            <
-            />
+    <!--Core plugin JavaScript-->
+    <script src="vendor/jquery-easing/jquery.easing.min.js"></script>
 
-            <
-            !--Custom scripts
-        for all pages-- >
-        <
-        script
-        script src = "js/sb-admin-2.min.js" >
-            <
-            />
+    <!--Custom scripts for all pages-->
+    <script src="js/sb-admin-2.min.js"></script>
 
-            <
-            /body>
+</body>
 
-            <
-            /html>
+</html>

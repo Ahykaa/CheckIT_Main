@@ -255,26 +255,69 @@
                                                 <!-- Retrieve the related Department model instance using the department() relationship method -->
                                                 <td>{{ $user->course->courseName }}</td>
                                                 <td>
-                                                    <a href="#" class="btn btn-primary btn-icon-split">
+                                                    <a href="{{ route('userView', ['id' => $user->id]) }}"
+                                                        class="btn btn-primary btn-icon-split">
                                                         <span class="icon text-white-50">
                                                             <i class="bi bi-view-list"></i>
                                                         </span>
                                                         <span class="text">View</span>
                                                     </a>
-
-                                                    <a href="#" class="btn btn-cancel btn-icon-split">
+                                                    <a href="{{ route('userEdit', ['id' => $user->id]) }}"
+                                                        class="btn btn-cancel btn-icon-split">
                                                         <span class="icon text-white-50">
                                                             <i class="bi bi-pencil-square"></i>
                                                         </span>
                                                         <span class="text">Edit</span>
                                                     </a>
 
-                                                    <a href="#" class="btn btn-danger btn-icon-split">
-                                                        <span class="icon text-white-50">
-                                                            <i class="bi bi-trash-fill"></i>
-                                                        </span>
-                                                        <span class="text">Delete</span>
-                                                    </a>
+                                                    <div class="btn-group">
+                                                        <!-- Button trigger modal -->
+                                                        <button type="button" class="btn btn-danger btn-icon-split"
+                                                            data-toggle="modal"
+                                                            data-target="#deleteModal{{ $user->id }}"
+                                                            data-id="{{ $user->id }}">
+                                                            <span class="icon text-white-50">
+                                                                <i class="bi bi-trash-fill"></i>
+                                                            </span>
+                                                            <span class="text">Delete</span>
+                                                        </button>
+
+                                                        <!-- Modal -->
+                                                        <div class="modal fade" id="deleteModal{{ $user->id }}"
+                                                            tabindex="-1" role="dialog"
+                                                            aria-labelledby="deleteModalLabel" aria-hidden="true">
+                                                            <div class="modal-dialog" role="document">
+                                                                <div class="modal-content">
+                                                                    <div class="modal-header">
+                                                                        <h5 class="modal-title" id="deleteModalLabel">
+                                                                            Delete Item</h5>
+                                                                        <button type="button" class="close"
+                                                                            data-dismiss="modal" aria-label="Close">
+                                                                            <span aria-hidden="true">&times;</span>
+                                                                        </button>
+                                                                    </div>
+                                                                    <div class="modal-body">
+                                                                        Are you sure you want to delete this item?
+                                                                    </div>
+                                                                    <div class="modal-footer">
+                                                                        <button type="button"
+                                                                            class="btn btn-secondary"
+                                                                            data-dismiss="modal">Cancel</button>
+                                                                            <form action="{{ route('users.softDelete', ['id' => $user->id]) }}"
+                                                                                method="POST"
+                                                                                id="deleteForm{{ $user->id }}">
+                                                                            @csrf
+                                                                            @method('DELETE')
+                                                                            <input type="hidden" name="id"
+                                                                                value="{{ $user->id }}">
+                                                                            <button type="submit"
+                                                                                class="btn btn-danger">Delete</button>
+                                                                        </form>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
                                                 </td>
                                             </tr>
                                         @endforeach
@@ -336,6 +379,14 @@
         </div>
     </div>
 
+    <script>
+        $('#deleteModal{{ $user->id }}').on('show.bs.modal', function(event) {
+            var button = $(event.relatedTarget) // Button that triggered the modal
+            var id = button.data('id') // Extract info from data-* attributes
+            var modal = $(this)
+            modal.find('form').attr('action', '/users/' + id)
+        })
+    </script>
 
     <!-- Bootstrap core JavaScript-->
     <script src="{{ asset('vendor/jquery/jquery.min.js') }}"></script>

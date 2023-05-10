@@ -19,7 +19,7 @@ return new class extends Migration
             $table->string('middleName')->nullable();
             $table->string('lastName');
             $table->string('suffix')->nullable();    
-            $table->string('idNum');
+            $table->string('idNum')->unique();
             $table->string('email')->unique();
             $table->timestamp('email_verified_at')->nullable();
             $table->string('password');
@@ -27,6 +27,7 @@ return new class extends Migration
             $table->string('yrlvl');
             $table->string('department_name');
             $table->string('course_name');
+            $table->softDeletes();
             $table->rememberToken();
             $table->timestamps();
         });
