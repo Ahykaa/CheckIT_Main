@@ -7,6 +7,8 @@ use App\Http\Controllers\ManageUserController;
 use App\Http\Controllers\ManageRoleController;
 use App\Http\Controllers\DepartmentController;
 use App\Http\Controllers\CourseController;
+use App\Http\Controllers\ActivityLogController;
+use App\Http\Controllers\EventController;
 
 
 Route::get('/', function () {
@@ -16,6 +18,8 @@ Route::get('/', function () {
 Auth::routes();
 
 Route::post('/logout', [LoginController::class, 'logout'])->name('logout');
+
+
 
 
 Route::get('/home', [HomeController::class, 'index'])->name('home');
@@ -36,5 +40,7 @@ Route::put('/userEdit/{id}', [ManageUserController::class, 'update'])->name('use
 
 Route::delete('/users/{id}', [ManageUserController::class, 'softDelete'])->name('users.softDelete');
 
+Route::get('activityLog', [ActivityLogController::class, 'index'])->name('activityLog');
 
-
+Route::get('event', [EventController::class, 'index'])->name('event');
+Route::post('eventCreate', [EventController::class, 'create'])->name('event.create');

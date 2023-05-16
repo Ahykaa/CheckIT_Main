@@ -78,37 +78,33 @@
 
             <!-- Nav Item - Utilities Collapse Menu -->
             <li class="nav-item">
-                <a class="nav-link collapsed" href="manageRole">
+                <a class="nav-link collapsed" href="{{ route('manageRole') }}">
                     <i class="fas fa-fw fa-wrench"></i>
                     <span>Manage Roles</span>
                 </a>
             </li>
 
             <li class="nav-item">
-                <a class="nav-link collapsed" href="departmentCourse">
+                <a class="nav-link collapsed" href="{{ route('departmentCourse') }}">
                     <i class="fas fa-fw fa-wrench"></i>
                     <span>Department & Course</span>
                 </a>
             </li>
-
             <li class="nav-item">
-                <a class="nav-link collapsed" href="#">
+                <a class="nav-link collapsed" href="{{ route('activityLog') }}">
                     <i class="fas fa-fw fa-history"></i>
                     <span>Activity Log</span>
                 </a>
             </li>
-
-            <!-- Divider -->
-            <hr class="sidebar-divider">
-
             <!-- Heading -->
             <div class="sidebar-heading">
                 Activity
             </div>
 
+
             <!-- Nav Item - Pages Collapse Menu -->
             <li class="nav-item">
-                <a class="nav-link collapsed" href="#">
+                <a class="nav-link collapsed" href="{{ route('event')}}">
                     <i class="fas fa-fw fa-calendar-plus"></i>
                     <span>Event</span>
                 </a>
@@ -242,6 +238,7 @@
                                             <th>Year Level</th>
                                             <th>Department</th>
                                             <th>Course</th>
+                                            <th>Total Fines</th>
                                             <th>Action</th>
                                         </tr>
                                     </thead>
@@ -254,6 +251,7 @@
                                                 <td>{{ $user->department->deptName }}</td>
                                                 <!-- Retrieve the related Department model instance using the department() relationship method -->
                                                 <td>{{ $user->course->courseName }}</td>
+                                                <td>Fines</td>
                                                 <td>
                                                     <a href="{{ route('userView', ['id' => $user->id]) }}"
                                                         class="btn btn-primary btn-icon-split">
@@ -277,9 +275,9 @@
                                                             data-target="#deleteModal{{ $user->id }}"
                                                             data-id="{{ $user->id }}">
                                                             <span class="icon text-white-50">
-                                                                <i class="bi bi-trash-fill"></i>
+                                                                <i class="bi bi-person-dash"></i>
                                                             </span>
-                                                            <span class="text">Delete</span>
+                                                            <span class="text">Inactive</span>
                                                         </button>
 
                                                         <!-- Modal -->
@@ -290,14 +288,14 @@
                                                                 <div class="modal-content">
                                                                     <div class="modal-header">
                                                                         <h5 class="modal-title" id="deleteModalLabel">
-                                                                            Delete Item</h5>
+                                                                            Inactive Student</h5>
                                                                         <button type="button" class="close"
                                                                             data-dismiss="modal" aria-label="Close">
                                                                             <span aria-hidden="true">&times;</span>
                                                                         </button>
                                                                     </div>
                                                                     <div class="modal-body">
-                                                                        Are you sure you want to delete this item?
+                                                                        Are you sure you want to inactive this student?
                                                                     </div>
                                                                     <div class="modal-footer">
                                                                         <button type="button"
@@ -311,7 +309,7 @@
                                                                             <input type="hidden" name="id"
                                                                                 value="{{ $user->id }}">
                                                                             <button type="submit"
-                                                                                class="btn btn-danger">Delete</button>
+                                                                                class="btn btn-danger">Inactive</button>
                                                                         </form>
                                                                     </div>
                                                                 </div>

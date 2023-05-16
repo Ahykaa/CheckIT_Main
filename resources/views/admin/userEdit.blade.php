@@ -68,67 +68,65 @@
             </div>
 
             <!-- Nav Item - Pages Collapse Menu -->
-            <li class="nav-item">
+            <<li class="nav-item">
                 <a class="nav-link collapsed" href="{{ route('manageUser') }}">
                     <i class="fas fa-fw fa-cog"></i>
                     <span>Manage User</span>
                 </a>
+                </li>
 
-            </li>
+                <!-- Nav Item - Utilities Collapse Menu -->
+                <li class="nav-item">
+                    <a class="nav-link collapsed" href="{{ route('manageRole') }}">
+                        <i class="fas fa-fw fa-wrench"></i>
+                        <span>Manage Roles</span>
+                    </a>
+                </li>
 
-            <!-- Nav Item - Utilities Collapse Menu -->
-            <li class="nav-item">
-                <a class="nav-link collapsed" href="{{ route('manageRole') }}">
-                    <i class="fas fa-fw fa-wrench"></i>
-                    <span>Manage Roles</span>
-                </a>
-            </li>
+                <li class="nav-item">
+                    <a class="nav-link collapsed" href="{{ route('departmentCourse') }}">
+                        <i class="fas fa-fw fa-wrench"></i>
+                        <span>Department & Course</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link collapsed" href="{{ route('activityLog') }}">
+                        <i class="fas fa-fw fa-history"></i>
+                        <span>Activity Log</span>
+                    </a>
+                </li>
 
-            <li class="nav-item">
-                <a class="nav-link collapsed" href="{{ route('departmentCourse') }}">
-                    <i class="fas fa-fw fa-wrench"></i>
-                    <span>Department & Course</span>
-                </a>
-            </li>
+                <!-- Divider -->
+                <hr class="sidebar-divider">
 
-            <li class="nav-item">
-                <a class="nav-link collapsed" href="#">
-                    <i class="fas fa-fw fa-history"></i>
-                    <span>Activity Log</span>
-                </a>
-            </li>
+                <!-- Heading -->
+                <div class="sidebar-heading">
+                    Activity
+                </div>
 
-            <!-- Divider -->
-            <hr class="sidebar-divider">
+                <!-- Nav Item - Pages Collapse Menu -->
+                <li class="nav-item">
+                    <a class="nav-link collapsed" href="{{ route('event') }}">
+                        <i class="fas fa-fw fa-calendar-plus"></i>
+                        <span>Event</span>
+                    </a>
 
-            <!-- Heading -->
-            <div class="sidebar-heading">
-                Activity
-            </div>
+                </li>
 
-            <!-- Nav Item - Pages Collapse Menu -->
-            <li class="nav-item">
-                <a class="nav-link collapsed" href="#">
-                    <i class="fas fa-fw fa-calendar-plus"></i>
-                    <span>Event</span>
-                </a>
+                <!-- Nav Item - Tables -->
+                <li class="nav-item">
+                    <a class="nav-link" href="tables.html">
+                        <i class="fas fa-fw fa-table"></i>
+                        <span>Fines</span></a>
+                </li>
 
-            </li>
+                <!-- Divider -->
+                <hr class="sidebar-divider d-none d-md-block">
 
-            <!-- Nav Item - Tables -->
-            <li class="nav-item">
-                <a class="nav-link" href="tables.html">
-                    <i class="fas fa-fw fa-table"></i>
-                    <span>Fines</span></a>
-            </li>
-
-            <!-- Divider -->
-            <hr class="sidebar-divider d-none d-md-block">
-
-            <!-- Sidebar Toggler (Sidebar) -->
-            <div class="text-center d-none d-md-inline">
-                <button class="rounded-circle border-0" id="sidebarToggle"></button>
-            </div>
+                <!-- Sidebar Toggler (Sidebar) -->
+                <div class="text-center d-none d-md-inline">
+                    <button class="rounded-circle border-0" id="sidebarToggle"></button>
+                </div>
 
         </ul>
         <!-- End of Sidebar -->
@@ -269,7 +267,7 @@
                                     <div class="col-sm-3 mb-3 mb-sm-0">
                                         <select
                                             class="form-control form-control-user @error('yrlvl') is-invalid @enderror"
-                                            name="yrlvl"  id="yrlvl" aria-label="yrlvl" >
+                                            name="yrlvl" id="yrlvl" aria-label="yrlvl">
                                             <option value="" selected disabled>Year Level</option>
                                             <option value="1st">1st Year</option>
                                             <option value="2nd">2nd Year</option>
@@ -303,7 +301,7 @@
                                         <select
                                             class="form-control form-control-user course-select @error('course_name') is-invalid @enderror"
                                             name="course_name" required id="course_name" disabled>
-                                            <option value="" selected disabled>Select Course*</option>
+                                            <option value="" selected disabled>Select Course</option>
                                             @foreach ($courses as $course)
                                                 <option value="{{ $course->id }}"
                                                     data-department="{{ $course->department_id }}">
@@ -319,7 +317,9 @@
                                 </div>
 
                                 <button type="submit" name="editUser"
-                                    class="btn btn-primary btn-user btn-block">{{ __('Submit') }}</button>
+                                    class="btn btn-primary btn-user btn-block">{{ __('Save') }}</button>
+
+                                    <button href="#" class="btn btn-cancel btn-user btn-block" id="cancel-btn">{{ __('Cancel') }}</button>
                         </form>
                     </div>
                 </div>
@@ -375,6 +375,14 @@
     </div>
 
     <script>
+        // Cancel button
+        document.getElementById('cancel-btn').addEventListener('click', function() {
+            location.reload();
+        });
+    </script>
+    <script>
+        
+
         // Get the department select element
         const departmentSelect = document.querySelector('#department_name');
 

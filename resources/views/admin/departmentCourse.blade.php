@@ -65,29 +65,28 @@
 
             <!-- Nav Item - Pages Collapse Menu -->
             <li class="nav-item">
-                <a class="nav-link collapsed" href="manageUser">
+                <a class="nav-link collapsed" href="{{ route('manageUser') }}">
                     <i class="fas fa-fw fa-cog"></i>
                     <span>Manage User</span>
                 </a>
-
             </li>
 
             <!-- Nav Item - Utilities Collapse Menu -->
             <li class="nav-item">
-                <a class="nav-link collapsed" href="manageRole">
+                <a class="nav-link collapsed" href="{{ route('manageRole') }}">
                     <i class="fas fa-fw fa-wrench"></i>
                     <span>Manage Roles</span>
                 </a>
             </li>
 
             <li class="nav-item">
-                <a class="nav-link collapsed" href="departmentCourse">
+                <a class="nav-link collapsed" href="{{ route('departmentCourse') }}">
                     <i class="fas fa-fw fa-wrench"></i>
                     <span>Department & Course</span>
                 </a>
             </li>
             <li class="nav-item">
-                <a class="nav-link collapsed" href="#">
+                <a class="nav-link collapsed" href="{{ route('activityLog') }}">
                     <i class="fas fa-fw fa-history"></i>
                     <span>Activity Log</span>
                 </a>
@@ -103,11 +102,10 @@
 
             <!-- Nav Item - Pages Collapse Menu -->
             <li class="nav-item">
-                <a class="nav-link collapsed" href="#">
+                <a class="nav-link collapsed" href="{{ route('event')}}">
                     <i class="fas fa-fw fa-calendar-plus"></i>
                     <span>Event</span>
                 </a>
-
             </li>
 
             <!-- Nav Item - Tables -->

@@ -48,7 +48,7 @@
                                 <div class="form-group row">
                                     <div class="col-sm-6 mb-3 mb-sm-0">
                                         <input type="text"
-                                            class="form-control form-control-user @error('name') is-invalid @enderror"
+                                            class="form-control form-control-register @error('name') is-invalid @enderror"
                                             name="firstName" value="{{ old('firstName') }}" required id="firstName"
                                             autocomplete="firstName" autofocus placeholder="First Name*">
                                         @error('fistName')
@@ -60,7 +60,7 @@
 
                                     <div class="col-sm-6 mb-3 mb-sm-0">
                                         <input type="text"
-                                            class="form-control form-control-user @error('name') is-invalid @enderror"
+                                            class="form-control form-control-register @error('name') is-invalid @enderror"
                                             name="middleName" value="{{ old('middleName') }}" id="middleName"
                                             autocomplete="middleName" autofocus placeholder="Middle Name">
                                         @error('middleName')
@@ -74,7 +74,7 @@
                                 <div class="form-group row">
                                     <div class="col-sm-6 mb-3 mb-sm-0">
                                         <input type="text"
-                                            class="form-control form-control-user @error('name') is-invalid @enderror"
+                                            class="form-control form-control-register @error('name') is-invalid @enderror"
                                             name="lastName" value="{{ old('lastName') }}" required
                                             autocomplete="lastName" autofocus id="lastName" placeholder="Last Name*">
                                         @error('lastName')
@@ -86,7 +86,7 @@
 
                                     <div class="col-sm-6 mb-3 mb-sm-0">
                                         <input type="text"
-                                            class="form-control form-control-user @error('name') is-invalid @enderror"
+                                            class="form-control form-control-register @error('name') is-invalid @enderror"
                                             name="suffix" value="{{ old('suffix') }}" id="suffix"
                                             autocomplete="suffix" autofocus placeholder="Suffix">
                                         @error('suffix')
@@ -100,7 +100,7 @@
                                 <div class="form-group row">
                                     <div class="col-sm-6 mb-3 mb-sm-0">
                                         <select
-                                            class="form-select form-control-user @error('gender') is-invalid @enderror"
+                                            class="form-select form-control-register @error('gender') is-invalid @enderror"
                                             name="gender" required id="gender" aria-label="Gender">
                                             <option value="" selected disabled>Select Gender</option>
                                             <option value="female">Female</option>
@@ -114,7 +114,7 @@
                                     </div>
                                     <div class="col-sm-6 mb-3 mb-sm-0">
                                         <input type="text"
-                                            class="form-control form-control-user @error('idNum') is-invalid @enderror"
+                                            class="form-control form-control-register @error('idNum') is-invalid @enderror"
                                             name="idNum" value="{{ old('idNum') }}" required autocomplete="idNum"
                                             pattern="[89]\d{5}" id="idNum" placeholder="School ID*">
                                         @error('idNum')
@@ -127,7 +127,7 @@
 
                                 <div class="form-group">
                                     <input id="email" type="email"
-                                        class="form-control form-control-user @error('email') is-invalid @enderror"
+                                        class="form-control form-control-register @error('email') is-invalid @enderror"
                                         name="email" value="{{ old('email') }}" required autocomplete="email"
                                         placeholder="Email Address*">
                                     @error('email')
@@ -140,7 +140,7 @@
                                 <div class="form-group row">
                                     <div class="col-sm-6 mb-3 mb-sm-0">
                                         <input id="password" type="password"
-                                            class="form-control form-control-user @error('password') is-invalid @enderror"
+                                            class="form-control form-control-register @error('password') is-invalid @enderror"
                                             name="password" required autocomplete="new-password"
                                             placeholder="Password*">
                                         @error('password')
@@ -152,7 +152,7 @@
 
                                     <div class="col-sm-6 mb-3 mb-sm-0">
                                         <input id="password-confirm" type="password"
-                                            class="form-control form-control-user" name="password_confirmation"
+                                            class="form-control form-control-register" name="password_confirmation"
                                             required autocomplete="new-password" placeholder="Confirm Password*">
                                     </div>
                                 </div>
@@ -160,7 +160,8 @@
                                 <div class="form-group row">
                                     <div class="col-sm-3 mb- mb-sm-0">
                                         <select
-                                            class="form-select form-control-user @error('yrlvl') is-invalid @enderror"
+                                            class="form-select form-control-register {
+                                                @error('yrlvl') is-invalid @enderror"
                                             name="yrlvl" required id="yrlvl" aria-label="yrlvl">
                                             <option value="" selected disabled>Year Level*</option>
                                             <option value="1st">1st Year</option>
@@ -176,7 +177,7 @@
                                     </div>
 
                                     <div class="col-sm-5 mb-3 mb-sm-0">
-                                        <select class="form-select form-control-user" id="department_name"
+                                        <select class="form-select form-control-register" id="department_name"
                                             name="department_name" required>
                                             <option value="" selected disabled>Select Department*</option>
                                             @foreach ($departments as $department)
@@ -193,7 +194,7 @@
 
                                     <div class="col-sm-4 mb-3 mb-sm-0">
                                         <select
-                                            class="form-select form-control-user course-select @error('course_name') is-invalid @enderror"
+                                            class="form-select form-control-register course-select @error('course_name') is-invalid @enderror"
                                             name="course_name" required id="course_name" disabled>
                                             <option value="" selected disabled>Select Course*</option>
                                             @foreach ($courses as $course)
@@ -211,7 +212,7 @@
 
                                 </div>
                                 <button type="submit" class="btn btn-primary btn-user btn-block">
-                                    {{ __('register') }}
+                                    {{ __('Register') }}
                                 </button>
 
 

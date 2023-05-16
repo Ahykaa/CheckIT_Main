@@ -1,0 +1,17 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+
+class StudentCourses extends Model
+{
+    use HasFactory;
+
+    protected $fillable = [
+        'yrlvl',
+        'department_name',
+        'course_name',
+    ];
+}

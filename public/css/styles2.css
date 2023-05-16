@@ -2148,7 +2148,6 @@ pre code {
 .form-select{
     display: block;
     width: 100%;
-
     font-size: 1rem;
     font-weight: 400;
     line-height: 1.5;
@@ -2156,7 +2155,7 @@ pre code {
     background-color: #fff;
     background-clip: padding-box;
     border: 1px solid #d1d3e2;
-    border-radius: .35rem;
+    /* border-radius: .35rem; */
     transition: border-color .15s ease-in-out, box-shadow .15s ease-in-out
 }
 
@@ -11550,7 +11549,7 @@ a:focus {
     }
 
     .topbar .dropdown-list .dropdown-item .text-truncate {
-        max-width: 13.375rem
+        max-width: 13.375rem;
     }
 }
 
@@ -11563,7 +11562,7 @@ a:focus {
 }
 
 .topbar.navbar-dark .navbar-nav .nav-item .nav-link:active {
-    color: text=
+    color: #48b679
 }
 
 .topbar.navbar-light .navbar-nav .nav-item .nav-link {
@@ -12191,7 +12190,11 @@ a:focus {
     margin-right: 50px;
     font-size: 30px;
 }
-
+/* date and time */
+#datepicker{width:180px; margin: 0 20px 20px 20px;}
+#datepicker > span:hover{cursor: pointer;}
+#datepicker1{width:180px; margin: 0 20px 20px 20px;}
+#datepicker1 > span:hover{cursor: pointer;}
 .bg-login-image {
     background: url(../assets/img/bclogo.png);
     background-position: center;
@@ -12215,7 +12218,12 @@ a:focus {
 form.user .custom-checkbox.small label {
     line-height: 1.5rem
 }
-
+/* Register input box */
+form.user .form-control-register {
+    font-size: .8rem;
+    /* border-radius: 10rem; */
+    padding: 1rem;
+}
 form.user .form-control-user {
     font-size: .8rem;
     border-radius: 10rem;

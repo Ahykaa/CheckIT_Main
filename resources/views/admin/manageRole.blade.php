@@ -47,7 +47,7 @@
 
             <!-- Nav Item - Dashboard -->
             <li class="nav-item active">
-                <a class="nav-link" href="home#">
+                <a class="nav-link" href="{{ route('home') }}">
                     <i class="fas fa-fw fa-tachometer-alt"></i>
                     <span>Dashboard</span></a>
             </li>
@@ -62,7 +62,7 @@
 
             <!-- Nav Item - Pages Collapse Menu -->
             <li class="nav-item">
-                <a class="nav-link collapsed" href="manageUser">
+                <a class="nav-link collapsed" href="{{ route('manageUser') }}">
                     <i class="fas fa-fw fa-cog"></i>
                     <span>Manage User</span>
                 </a>
@@ -70,21 +70,20 @@
 
             <!-- Nav Item - Utilities Collapse Menu -->
             <li class="nav-item">
-                <a class="nav-link collapsed" href="manageRole">
+                <a class="nav-link collapsed" href="{{ route('manageRole') }}">
                     <i class="fas fa-fw fa-wrench"></i>
                     <span>Manage Roles</span>
                 </a>
             </li>
 
             <li class="nav-item">
-                <a class="nav-link collapsed" href="departmentCourse">
+                <a class="nav-link collapsed" href="{{ route('departmentCourse') }}">
                     <i class="fas fa-fw fa-wrench"></i>
                     <span>Department & Course</span>
                 </a>
             </li>
-
             <li class="nav-item">
-                <a class="nav-link collapsed" href="#">
+                <a class="nav-link collapsed" href="{{ route('activityLog') }}">
                     <i class="fas fa-fw fa-history"></i>
                     <span>Activity Log</span>
                 </a>
@@ -100,11 +99,10 @@
 
             <!-- Nav Item - Pages Collapse Menu -->
             <li class="nav-item">
-                <a class="nav-link collapsed" href="#">
+                <a class="nav-link collapsed" href="{{ route('event')}}">
                     <i class="fas fa-fw fa-calendar-plus"></i>
                     <span>Event</span>
                 </a>
-
             </li>
 
             <!-- Nav Item - Tables -->
@@ -176,10 +174,6 @@
                                 </form>
                             </div>
                         </li>
-
-
-
-
                         <div class="topbar-divider d-none d-sm-block"></div>
 
                         <!-- Nav Item - User Information -->
@@ -229,94 +223,89 @@
 
                     <div class="row">
 
+                        <div class="col-lg-6">
 
-
-                        <div class="row">
-
-                            <div class="col-lg-6">
-
-                                <!-- Basic Card Example -->
-                                <div class="card shadow mb-4">
-                                    <div class="card-header py-3">
-                                        <h5 class="m-0 font-weight-bold bc-green">Edit Admin Account</h5>
-                                    </div>
-                                    <form action="">
-                                        <div class="card-body">
-                                            <div class="form-group row">
-                                                <div class="col-sm-6 mb-3 mb-sm-0">
-                                                    <input type="text" class="form-control form-control-user"
-                                                        id="userFname" placeholder="First Name">
-                                                </div>
-                                                <div class="col-sm-6 mb-3 mb-sm-0">
-                                                    <input type="text" class="form-control form-control-user"
-                                                        id="userLname" placeholder="Last Name">
-                                                </div>
+                            <!-- Basic Card Example -->
+                            <div class="card shadow mb-4">
+                                <div class="card-header py-3">
+                                    <h5 class="m-0 font-weight-bold bc-green">Edit Admin Account</h5>
+                                </div>
+                                <form action="">
+                                    <div class="card-body">
+                                        <div class="form-group row">
+                                            <div class="col-sm-6 mb-3 mb-sm-0">
+                                                <input type="text" class="form-control form-control-user"
+                                                    id="userFname" placeholder="First Name">
                                             </div>
-
-                                            <div class="form-group row">
-                                                <div class="col">
-                                                    <input type="email" class="form-control form-control-user"
-                                                        id="userEmail" placeholder="Email Address">
-                                                </div>
+                                            <div class="col-sm-6 mb-3 mb-sm-0">
+                                                <input type="text" class="form-control form-control-user"
+                                                    id="userLname" placeholder="Last Name">
                                             </div>
+                                        </div>
 
-                                            <div class="form-group row">
-                                                <div class="col-sm-6 mb-3 mb-sm-0">
-                                                    <input type="text" class="form-control form-control-user"
-                                                        id="userDepartment" placeholder="Department">
-                                                </div>
-                                                <div class="col-sm-6 mb-3 mb-sm-0">
-                                                    <input type="text" class="form-control form-control-user"
-                                                        id="userCourse" placeholder="Course">
-                                                </div>
+                                        <div class="form-group row">
+                                            <div class="col">
+                                                <input type="email" class="form-control form-control-user"
+                                                    id="userEmail" placeholder="Email Address">
                                             </div>
+                                        </div>
 
-                                            <div class="form-group row">
-                                                <div class="col-sm-6 mb-3 mb-sm-0">
-                                                    <select
-                                                        class="form-control form-control-user @error('gender') is-invalid @enderror"
-                                                        name="gender" required id="userPosition" aria-label="Gender">
-                                                        <option value="" selected disabled>Select Position</option>
-                                                        <option value="president">President</option>
-                                                        <option value="treasurer">Treasurer</option>
-                                                        <option value="auditor">Auditor</option>
-                                                        <option value="other">Other SSC Position</option>
-                                                    </select>
-                                                </div>
+                                        <div class="form-group row">
+                                            <div class="col-sm-6 mb-3 mb-sm-0">
+                                                <input type="text" class="form-control form-control-user"
+                                                    id="userDepartment" placeholder="Department">
+                                            </div>
+                                            <div class="col-sm-6 mb-3 mb-sm-0">
+                                                <input type="text" class="form-control form-control-user"
+                                                    id="userCourse" placeholder="Course">
+                                            </div>
+                                        </div>
+
+                                        <div class="form-group row">
+                                            <div class="col-sm-6 mb-3 mb-sm-0">
+                                                <select
+                                                    class="form-control form-control-user @error('gender') is-invalid @enderror"
+                                                    name="gender" required id="userPosition" aria-label="Gender">
+                                                    <option value="" selected disabled>Select Position</option>
+                                                    <option value="president">President</option>
+                                                    <option value="treasurer">Treasurer</option>
+                                                    <option value="auditor">Auditor</option>
+                                                    <option value="other">Other SSC Position</option>
+                                                </select>
+                                            </div>
 
                                         </div>
-                                        
-                                            
-                                                <a href="#" class="btn btn-primary btn-user btn-block">
-                                                    Save
-                                                </a>
-                                                <a href="#" class="btn btn-cancel btn-user btn-block">
-                                                    Cancel
-                                                </a>
-                                            </div>     
-                                    </form>
-                                </div>
 
+
+                                        <a href="#" class="btn btn-primary btn-user btn-block">
+                                            Save
+                                        </a>
+                                        <a href="#" class="btn btn-cancel btn-user btn-block">
+                                            Cancel
+                                        </a>
+                                    </div>
+                                </form>
                             </div>
 
-                            <div class="col-lg-6">
+                        </div>
 
-                                <div class="card shadow mb-4">
-                                    <div class="card-header py-3">
-                                        <h5 class="m-0 font-weight-bold bc-green">Basic Card Example</h5>
-                                    </div>
-                                    <div class="card-body">
-                                        The styling for this basic card example is created by using default Bootstrap
-                                        utility classes. By using utility classes, the style of the card component can be
-                                        easily modified with no need for any custom CSS!
-                                    </div>
+                        <div class="col-lg-6">
+
+                            <div class="card shadow mb-4">
+                                <div class="card-header py-3">
+                                    <h5 class="m-0 font-weight-bold bc-green">Basic Card Example</h5>
                                 </div>
-
+                                <div class="card-body">
+                                    The styling for this basic card example is created by using default Bootstrap
+                                    utility classes. By using utility classes, the style of the card component can be
+                                    easily modified with no need for any custom CSS!
+                                </div>
                             </div>
 
                         </div>
 
                     </div>
+
                     <!-- /.container-fluid -->
 
                 </div>

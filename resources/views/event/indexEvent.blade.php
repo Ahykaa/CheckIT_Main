@@ -30,6 +30,14 @@
     <!-- Custom styles for this page -->
     <link href="{{ asset('vendor/datatables/dataTables.bootstrap4.min.css') }}" rel="stylesheet">
 
+    {{-- Date & Time --}}
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.9.0/css/bootstrap-datepicker.min.css"
+        rel="stylesheet" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-timepicker/0.5.2/css/bootstrap-timepicker.min.css"
+        rel="stylesheet" />
+
+
 </head>
 
 <body id="page-top">
@@ -73,7 +81,6 @@
                     <i class="fas fa-fw fa-cog"></i>
                     <span>Manage User</span>
                 </a>
-
             </li>
 
             <!-- Nav Item - Utilities Collapse Menu -->
@@ -90,9 +97,8 @@
                     <span>Department & Course</span>
                 </a>
             </li>
-
             <li class="nav-item">
-                <a class="nav-link collapsed" href="#">
+                <a class="nav-link collapsed" href="{{ route('activityLog') }}">
                     <i class="fas fa-fw fa-history"></i>
                     <span>Activity Log</span>
                 </a>
@@ -108,11 +114,10 @@
 
             <!-- Nav Item - Pages Collapse Menu -->
             <li class="nav-item">
-                <a class="nav-link collapsed" href="#">
+                <a class="nav-link collapsed" href="{{ route('event') }}">
                     <i class="fas fa-fw fa-calendar-plus"></i>
                     <span>Event</span>
                 </a>
-
             </li>
 
             <!-- Nav Item - Tables -->
@@ -223,26 +228,96 @@
                 </nav>
                 <!-- End of Topbar -->
                 <!-- /.container-fluid -->
+
                 {{-- Main Content --}}
-                
+                <div class="container-fluid">
+                    <div class="d-sm-flex-align-item-center justify-content-between mb-4">
+                        <h1 class="h3 mb-0 text-gray-800">Event</h1>
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-6">
+                            <div class="card shadow mb-4">
+                                <div class="card-header py-3">
+                                    <h5 class="m-0 font-weight-bold bc-green">Create Event</h5>
+                                </div>
 
-            <!-- End of Main Content -->
-        </div>
+                                <div class="card-body">
+                                    @if (session('success') && session('form') === 'event')
+                                        <div class="alert alert-success">{{ session('success') }}</div>
+                                    @endif
+                                    <form action="{{ route('event.create') }}" method="POST">
+                                        @csrf
+                                        <div class="form-group row">
+                                            <div class="col">
+                                                <input type="text" class="form-control form-control-user"
+                                                    id="eventName" name="eventName" placeholder="Event Name">
+                                            </div>
+                                        </div>
+                                        <div class="form-group row">
+                                            <div class="col">
+                                                <input type="text" class="form-control form-control-user"
+                                                    id="eventVenue" name="eventVenue"placeholder="Event Venue">
+                                            </div>
+                                        </div>
+
+                                        <div class="form-group row">
+                                            <div class="col-md-6">
+                                                <div class="input-group date" data-target-input="nearest">
+                                                    <input type="text" class="form-control datetimepicker-input"
+                                                        data-target="eventDate" placeholder="Event Date"
+                                                        id="eventDate" name="eventDate"/>
+                                                    <div class="input-group-append" data-target="#eventDate"
+                                                        data-toggle="datetimepicker">
+                                                        <div class="input-group-text"><i class="fa fa-calendar"></i>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="input-group time" data-target-input="nearest">
+                                                    <input type="text" class="form-control datetimepicker-input"
+                                                        data-target="#eventTime" placeholder="Event Time"
+                                                        id="eventTime" name="eventTime" />
+                                                    <div class="input-group-append" data-target="#eventTime"
+                                                        data-toggle="timepicker">
+                                                        <div class="input-group-text"><i class="fa fa-clock"></i>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <button type="submit" name="department"
+                                            class="btn btn-primary btn-user btn-block">{{ __('Submit') }}</button>
+
+                                        <a href="#" class="btn btn-cancel btn-user btn-block">
+                                            Cancel
+                                        </a>
+                                    </form>
+                                </div>
 
 
+                            </div>
+                        </div>
+                    </div>
 
-        <!-- Footer -->
-        <footer class="sticky-footer bg-white">
-            <div class="container my-auto">
-                <div class="copyright text-center my-auto">
-                    <span>Copyright &copy; 3rd Year BSIT</span>
                 </div>
+                <!-- End of Main Content -->
             </div>
-        </footer>
-        <!-- End of Footer -->
 
-    </div>
-    <!-- End of Content Wrapper -->
+
+
+            <!-- Footer -->
+            <footer class="sticky-footer bg-white">
+                <div class="container my-auto">
+                    <div class="copyright text-center my-auto">
+                        <span>Copyright &copy; 3rd Year BSIT</span>
+                    </div>
+                </div>
+            </footer>
+            <!-- End of Footer -->
+
+        </div>
+        <!-- End of Content Wrapper -->
 
     </div>
     <!-- End of Page Wrapper -->
@@ -275,45 +350,6 @@
         </div>
     </div>
 
-    <script>
-        // Get the department select element
-        const departmentSelect = document.querySelector('#department_name');
-
-        // Get the course select element
-        const courseSelect = document.querySelector('#course_name');
-
-        // Store the original course options for later use
-        const originalCourses = [...courseSelect.options];
-
-        // Listen for changes to the department select element
-        departmentSelect.addEventListener('change', () => {
-            // Get the selected department id
-            const departmentId = departmentSelect.value;
-
-            // Filter the course options by department id
-            const filteredCourses = originalCourses.filter((option) => {
-                return option.getAttribute('data-department') === departmentId || option.value === '';
-            });
-
-            // Clear the current course options
-            courseSelect.innerHTML = '';
-
-            // Add the filtered course options to the select element
-            filteredCourses.forEach((option) => {
-                courseSelect.appendChild(option);
-            });
-
-            // Enable or disable course select based on whether a department has been selected
-            courseSelect.disabled = departmentId === '';
-
-            // Reset the course select value
-            courseSelect.selectedIndex = 0;
-        });
-
-        // Set the original course options as disabled by default
-        courseSelect.disabled = true;
-    </script>
-
     <!-- Bootstrap core JavaScript-->
     <script src="{{ asset('vendor/jquery/jquery.min.js') }}"></script>
     <script src="{{ asset('vendor/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
@@ -333,6 +369,27 @@
     <script src="{{ asset('js/demo/datatables-demo.js') }}"></script>
 
 
+    {{-- Script for Date and Time --}}
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.24.0/moment.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.9.0/js/bootstrap-datepicker.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-timepicker/0.5.2/js/bootstrap-timepicker.min.js"></script>
+    <script>
+        $(function() {
+            // Initialize the datepicker plugin for the event date input
+            $('#eventDate').datepicker({
+                format: 'mm/dd/yyyy',
+                autoclose: true,
+                todayHighlight: true
+            });
+
+            // Initialize the timepicker plugin for the event time input
+            $('#eventTime').timepicker({
+                minuteStep: 1,
+                showMeridian: true, // Display time in AM/PM format
+            });
+        });
+    </script>
 </body>
 
 </html>

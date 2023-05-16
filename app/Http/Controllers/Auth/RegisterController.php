@@ -79,7 +79,6 @@ class RegisterController extends Controller
         return User::create([
             'firstName' => $request['firstName'],
             'lastName' => $request['lastName'],
-            'lastName' => $request['lastName'],
             'suffix' => $request['suffix'],
             'gender' => $request['gender'],
             'idNum' => $request['idNum'],
