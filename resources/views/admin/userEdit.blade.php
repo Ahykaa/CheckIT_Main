@@ -68,65 +68,64 @@
             </div>
 
             <!-- Nav Item - Pages Collapse Menu -->
-            <<li class="nav-item">
+            <li class="nav-item">
                 <a class="nav-link collapsed" href="{{ route('manageUser') }}">
                     <i class="fas fa-fw fa-cog"></i>
                     <span>Manage User</span>
                 </a>
-                </li>
+            </li>
 
-                <!-- Nav Item - Utilities Collapse Menu -->
-                <li class="nav-item">
-                    <a class="nav-link collapsed" href="{{ route('manageRole') }}">
-                        <i class="fas fa-fw fa-wrench"></i>
-                        <span>Manage Roles</span>
-                    </a>
-                </li>
+            <!-- Nav Item - Utilities Collapse Menu -->
+            <li class="nav-item">
+                <a class="nav-link collapsed" href="{{ route('manageRole') }}">
+                    <i class="fas fa-fw fa-wrench"></i>
+                    <span>Manage Roles</span>
+                </a>
+            </li>
 
-                <li class="nav-item">
-                    <a class="nav-link collapsed" href="{{ route('departmentCourse') }}">
-                        <i class="fas fa-fw fa-wrench"></i>
-                        <span>Department & Course</span>
-                    </a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link collapsed" href="{{ route('activityLog') }}">
-                        <i class="fas fa-fw fa-history"></i>
-                        <span>Activity Log</span>
-                    </a>
-                </li>
+            <li class="nav-item">
+                <a class="nav-link collapsed" href="{{ route('departmentCourse') }}">
+                    <i class="fas fa-fw fa-wrench"></i>
+                    <span>Department & Course</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link collapsed" href="{{ route('activityLog') }}">
+                    <i class="fas fa-fw fa-history"></i>
+                    <span>Activity Log</span>
+                </a>
+            </li>
 
-                <!-- Divider -->
-                <hr class="sidebar-divider">
+            <!-- Divider -->
+            <hr class="sidebar-divider">
 
-                <!-- Heading -->
-                <div class="sidebar-heading">
-                    Activity
-                </div>
+            <!-- Heading -->
+            <div class="sidebar-heading">
+                Activity
+            </div>
 
-                <!-- Nav Item - Pages Collapse Menu -->
-                <li class="nav-item">
-                    <a class="nav-link collapsed" href="{{ route('event') }}">
-                        <i class="fas fa-fw fa-calendar-plus"></i>
-                        <span>Event</span>
-                    </a>
+            <!-- Nav Item - Pages Collapse Menu -->
+            <li class="nav-item">
+                <a class="nav-link collapsed" href="{{ route('event') }}">
+                    <i class="fas fa-fw fa-calendar-plus"></i>
+                    <span>Event</span>
+                </a>
+            </li>
 
-                </li>
+            <!-- Nav Item - Tables -->
+            <li class="nav-item">
+                <a class="nav-link" href="{{ route('fines') }}">
+                    <i class="fas fa-fw fa-table"></i>
+                    <span>Fines</span></a>
+            </li>
 
-                <!-- Nav Item - Tables -->
-                <li class="nav-item">
-                    <a class="nav-link" href="tables.html">
-                        <i class="fas fa-fw fa-table"></i>
-                        <span>Fines</span></a>
-                </li>
+            <!-- Divider -->
+            <hr class="sidebar-divider d-none d-md-block">
 
-                <!-- Divider -->
-                <hr class="sidebar-divider d-none d-md-block">
-
-                <!-- Sidebar Toggler (Sidebar) -->
-                <div class="text-center d-none d-md-inline">
-                    <button class="rounded-circle border-0" id="sidebarToggle"></button>
-                </div>
+            <!-- Sidebar Toggler (Sidebar) -->
+            <div class="text-center d-none d-md-inline">
+                <button class="rounded-circle border-0" id="sidebarToggle"></button>
+            </div>
 
         </ul>
         <!-- End of Sidebar -->
@@ -319,7 +318,8 @@
                                 <button type="submit" name="editUser"
                                     class="btn btn-primary btn-user btn-block">{{ __('Save') }}</button>
 
-                                    <button href="#" class="btn btn-cancel btn-user btn-block" id="cancel-btn">{{ __('Cancel') }}</button>
+                                <button href="#" class="btn btn-cancel btn-user btn-block"
+                                    id="cancel-btn">{{ __('Cancel') }}</button>
                         </form>
                     </div>
                 </div>
@@ -381,8 +381,6 @@
         });
     </script>
     <script>
-        
-
         // Get the department select element
         const departmentSelect = document.querySelector('#department_name');
 

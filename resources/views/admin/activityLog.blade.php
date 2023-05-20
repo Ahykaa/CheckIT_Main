@@ -106,16 +106,15 @@
 
             <!-- Nav Item - Pages Collapse Menu -->
             <li class="nav-item">
-                <a class="nav-link collapsed" href="{{ route('event')}}">
+                <a class="nav-link collapsed" href="{{ route('event') }}">
                     <i class="fas fa-fw fa-calendar-plus"></i>
                     <span>Event</span>
                 </a>
-
             </li>
 
             <!-- Nav Item - Tables -->
             <li class="nav-item">
-                <a class="nav-link" href="tables.html">
+                <a class="nav-link" href="{{ route('fines') }}">
                     <i class="fas fa-fw fa-table"></i>
                     <span>Fines</span></a>
             </li>
@@ -241,7 +240,7 @@
                                         <th>Action</th>
                                     </thead>
                                     <tbody>
-                                        
+
                                     </tbody>
                                 </table>
                             </div>

@@ -13,7 +13,7 @@
     </title>
 
     <!-- Custom fonts for this template-->
-    <link href="vendor/fontawesome-free/css/all.min.css" rel="stylesheet" type="text/css">
+    <link href="{{ asset('vendor/fontawesome-free/css/all.min.css') }}" rel="stylesheet" type="text/css">
     <link
         href="https://fonts.googleapis.com/css?family=Nunito:200,200i,300,300i,400,400i,600,600i,700,700i,800,800i,900,900i"
         rel="stylesheet">
@@ -30,13 +30,13 @@
     <!-- Custom styles for this page -->
     <link href="{{ asset('vendor/datatables/dataTables.bootstrap4.min.css') }}" rel="stylesheet">
 
+
     {{-- Date & Time --}}
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet" />
     <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.9.0/css/bootstrap-datepicker.min.css"
         rel="stylesheet" />
     <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-timepicker/0.5.2/css/bootstrap-timepicker.min.css"
         rel="stylesheet" />
-
 
 </head>
 
@@ -122,7 +122,7 @@
 
             <!-- Nav Item - Tables -->
             <li class="nav-item">
-                <a class="nav-link" href="tables.html">
+                <a class="nav-link" href="{{ route('fines') }}">
                     <i class="fas fa-fw fa-table"></i>
                     <span>Fines</span></a>
             </li>
@@ -227,97 +227,139 @@
 
                 </nav>
                 <!-- End of Topbar -->
-                <!-- /.container-fluid -->
 
                 {{-- Main Content --}}
                 <div class="container-fluid">
                     <div class="d-sm-flex-align-item-center justify-content-between mb-4">
                         <h1 class="h3 mb-0 text-gray-800">Event</h1>
                     </div>
-                    <div class="row">
-                        <div class="col-lg-6">
-                            <div class="card shadow mb-4">
-                                <div class="card-header py-3">
-                                    <h5 class="m-0 font-weight-bold bc-green">Create Event</h5>
-                                </div>
 
-                                <div class="card-body">
-                                    @if (session('success') && session('form') === 'event')
-                                        <div class="alert alert-success">{{ session('success') }}</div>
-                                    @endif
-                                    <form action="{{ route('event.create') }}" method="POST">
-                                        @csrf
-                                        <div class="form-group row">
-                                            <div class="col">
-                                                <input type="text" class="form-control form-control-user"
-                                                    id="eventName" name="eventName" placeholder="Event Name">
-                                            </div>
-                                        </div>
-                                        <div class="form-group row">
-                                            <div class="col">
-                                                <input type="text" class="form-control form-control-user"
-                                                    id="eventVenue" name="eventVenue"placeholder="Event Venue">
-                                            </div>
-                                        </div>
+                    <div class="card shadow mb-4">
+                        <div class="card-header py-3">
+                            <h5 class="m-0 font-weight-bold bc-green">Create Event</h5>
+                        </div>
 
-                                        <div class="form-group row">
-                                            <div class="col-md-6">
-                                                <div class="input-group date" data-target-input="nearest">
-                                                    <input type="text" class="form-control datetimepicker-input"
-                                                        data-target="eventDate" placeholder="Event Date"
-                                                        id="eventDate" name="eventDate"/>
-                                                    <div class="input-group-append" data-target="#eventDate"
-                                                        data-toggle="datetimepicker">
-                                                        <div class="input-group-text"><i class="fa fa-calendar"></i>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                            <div class="col-md-6">
-                                                <div class="input-group time" data-target-input="nearest">
-                                                    <input type="text" class="form-control datetimepicker-input"
-                                                        data-target="#eventTime" placeholder="Event Time"
-                                                        id="eventTime" name="eventTime" />
-                                                    <div class="input-group-append" data-target="#eventTime"
-                                                        data-toggle="timepicker">
-                                                        <div class="input-group-text"><i class="fa fa-clock"></i>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <button type="submit" name="department"
-                                            class="btn btn-primary btn-user btn-block">{{ __('Submit') }}</button>
+                        <div class="card-body">
+                            @if (session('success') && session('form') === 'event')
+                                <div class="alert alert-success">{{ session('success') }}</div>
+                            @endif
+                            <form action="{{ route('event.create') }}" method="POST">
+                                @csrf
+                                <div class="form-group row">
+                                    <div class="col-sm-6 mb-3 mb-sm-0">
+                                        <input type="text" class="form-control form-control-user" id="eventName"
+                                            name="eventName" placeholder="Event Name">
+                                    </div>
 
-                                        <a href="#" class="btn btn-cancel btn-user btn-block">
-                                            Cancel
-                                        </a>
-                                    </form>
+                                    <div class="col-sm-6 mb-3 mb-sm-0">
+                                        <input type="text" class="form-control form-control-user" id="eventVenue"
+                                            name="eventVenue"placeholder="Event Venue">
+                                    </div>
                                 </div>
 
 
-                            </div>
+                                <div class="form-group row">
+                                    <div class="col-md-4">
+                                        <div class="input-group date" data-target-input="nearest">
+                                            <input type="text" class="form-control datetimepicker-input"
+                                                data-target="eventDate" placeholder="Event Date" id="eventDate"
+                                                name="eventDate" />
+                                            <div class="input-group-append" data-target="#eventDate"
+                                                data-toggle="datetimepicker">
+                                                <div class="input-group-text"><i class="fa fa-calendar"></i>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="input-group time">
+                                            <input type="text" class="form-control datetimepicker-input"
+                                                data-target="#eventTimeStart" placeholder="Event Time - Start"
+                                                id="eventTimeStart" name="eventTimeStart" />
+                                            <div class="input-group-append" data-target="#eventTimeStart">
+                                                <div class="input-group-text"><i class="fa fa-clock"></i></div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-4">
+                                        <div class="input-group time">
+                                            <input type="text" class="form-control datetimepicker-input"
+                                                data-target="#eventTimeEnd" placeholder="Event Time - End"
+                                                id="eventTimeEnd" name="eventTimeEnd" />
+                                            <div class="input-group-append" data-target="#eventTimeEnd">
+                                                <div class="input-group-text"><i class="fa fa-clock"></i></div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+                                <button type="submit" name="department"
+                                    class="btn btn-primary btn-user btn-block">{{ __('Submit') }}</button>
+
+                                <a href="#" class="btn btn-cancel btn-user btn-block">
+                                    Cancel
+                                </a>
+                            </form>
                         </div>
                     </div>
 
-                </div>
-                <!-- End of Main Content -->
-            </div>
+                    {{-- Event Information --}}
+                    <div class="card shadow mb-4">
+                        <div class="card-header py-3">
+                            <h5 class="m-0 font-weight-bold bc-green">Event Information</h5>
+                        </div>
 
-
-
-            <!-- Footer -->
-            <footer class="sticky-footer bg-white">
-                <div class="container my-auto">
-                    <div class="copyright text-center my-auto">
-                        <span>Copyright &copy; 3rd Year BSIT</span>
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <table class="table table-bordered" id="dataTable" width="100%" cellspacing="0">
+                                    <thead>
+                                        <tr>
+                                            <th>Event Name</th>
+                                            <th>Event Venue</th>
+                                            <th>Event Date</th>
+                                            <th>Event Time - Start</th>
+                                            <th>Event Time - End</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @foreach ($events as $event)
+                                            <tr>
+                                                <td>{{ $event->eventName }}</td>
+                                                <td>{{ $event->eventVenue }}</td>
+                                                <td>{{ $event->eventDate }}</td>
+                                                <td>{{ date('h:i A', strtotime($event->eventTimeStart)) }}</td>
+                                                <td>{{ date('h:i A', strtotime($event->eventTimeEnd)) }}</td>
+                                            </tr>
+                                        @endforeach
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
                     </div>
                 </div>
-            </footer>
-            <!-- End of Footer -->
+
+
+            </div>
 
         </div>
-        <!-- End of Content Wrapper -->
+        <!-- End of Main Content -->
+    </div>
+
+
+
+    <!-- Footer -->
+    <footer class="sticky-footer bg-white">
+        <div class="container my-auto">
+            <div class="copyright text-center my-auto">
+                <span>Copyright &copy; 3rd Year BSIT</span>
+            </div>
+        </div>
+    </footer>
+    <!-- End of Footer -->
+
+    </div>
+    <!-- End of Content Wrapper -->
 
     </div>
     <!-- End of Page Wrapper -->
@@ -361,19 +403,21 @@
     <script src="{{ asset('js/sb-admin-2.min.js') }}"></script>
 
     <!-- Page level plugins -->
+    <script src="{{ asset('vendor/chart.js/Chart.min.js') }}"></script>
     <script src="{{ asset('vendor/datatables/jquery.dataTables.min.js') }}"></script>
     <script src="{{ asset('vendor/datatables/dataTables.bootstrap4.min.js') }}"></script>
 
 
     <!-- Page level custom scripts -->
     <script src="{{ asset('js/demo/datatables-demo.js') }}"></script>
-
+    <script src="{{ asset('js/demo/chart-pie-demo.js') }}"></script>
 
     {{-- Script for Date and Time --}}
     <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.24.0/moment.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.9.0/js/bootstrap-datepicker.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-timepicker/0.5.2/js/bootstrap-timepicker.min.js"></script>
+
     <script>
         $(function() {
             // Initialize the datepicker plugin for the event date input
@@ -384,12 +428,44 @@
             });
 
             // Initialize the timepicker plugin for the event time input
-            $('#eventTime').timepicker({
+            $('#eventTimeStart').timepicker({
+                showMeridian: true,
                 minuteStep: 1,
-                showMeridian: true, // Display time in AM/PM format
+                showInputs: false,
+                showClear: false,
+                showClose: false,
+                icons: {
+                    up: 'fa fa-chevron-up',
+                    down: 'fa fa-chevron-down'
+                },
+                format: 'HH:mm',
+                defaultTime: false
+            });
+
+            $('#eventTimeEnd').timepicker({
+                showMeridian: true,
+                minuteStep: 1,
+                showInputs: false,
+                showClear: false,
+                showClose: false,
+                icons: {
+                    up: 'fa fa-chevron-up',
+                    down: 'fa fa-chevron-down'
+                },
+                format: 'HH:mm',
+                defaultTime: false
+            });
+
+            // Event listener for input click
+            $('.datetimepicker-input').on('click', function() {
+                // Get the associated timepicker
+                var target = $(this).data('target');
+                // Show the timepicker
+                $(target).timepicker('showWidget');
             });
         });
     </script>
+
 </body>
 
 </html>

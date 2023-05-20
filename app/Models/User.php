@@ -71,4 +71,8 @@ class User extends Authenticatable
         return $this->belongTo(Yrlvl::class);
 
     }
+    public function attendances()
+    {
+        return $this->hasMany(Attendance::class, 'studentId','idnum');
+    }
 }

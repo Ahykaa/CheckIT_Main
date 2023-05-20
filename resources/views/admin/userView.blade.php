@@ -73,7 +73,6 @@
                     <i class="fas fa-fw fa-cog"></i>
                     <span>Manage User</span>
                 </a>
-
             </li>
 
             <!-- Nav Item - Utilities Collapse Menu -->
@@ -90,9 +89,8 @@
                     <span>Department & Course</span>
                 </a>
             </li>
-
             <li class="nav-item">
-                <a class="nav-link collapsed" href="{{ route('activityLog') }} ">
+                <a class="nav-link collapsed" href="{{ route('activityLog') }}">
                     <i class="fas fa-fw fa-history"></i>
                     <span>Activity Log</span>
                 </a>
@@ -108,16 +106,15 @@
 
             <!-- Nav Item - Pages Collapse Menu -->
             <li class="nav-item">
-                <a class="nav-link collapsed" href="#">
+                <a class="nav-link collapsed" href="{{ route('event') }}">
                     <i class="fas fa-fw fa-calendar-plus"></i>
                     <span>Event</span>
                 </a>
-
             </li>
 
             <!-- Nav Item - Tables -->
             <li class="nav-item">
-                <a class="nav-link" href="tables.html">
+                <a class="nav-link" href="{{ route('fines') }}">
                     <i class="fas fa-fw fa-table"></i>
                     <span>Fines</span></a>
             </li>
@@ -228,7 +225,7 @@
                 <div class="container-fluid">
 
                     <div class="d-sm-flex align-items-center justify-content-between mb-4">
-                        <a href="{{ route('manageUser') }}"  class="back-link-edit">
+                        <a href="{{ route('manageUser') }}" class="back-link-edit">
                             <i class="bi bi-arrow-left-circle back-link-edit"></i>
                             <h1 class="h3 mb-0 text-gray-800" style="margin-left: 10px;">View User</h1>
                         </a>

@@ -50,7 +50,7 @@
 
             <!-- Nav Item - Dashboard -->
             <li class="nav-item active">
-                <a class="nav-link" href="home#">
+                <a class="nav-link" href="{{ route('home') }}">
                     <i class="fas fa-fw fa-tachometer-alt"></i>
                     <span>Dashboard</span></a>
             </li>
@@ -102,7 +102,7 @@
 
             <!-- Nav Item - Pages Collapse Menu -->
             <li class="nav-item">
-                <a class="nav-link collapsed" href="{{ route('event')}}">
+                <a class="nav-link collapsed" href="{{ route('event') }}">
                     <i class="fas fa-fw fa-calendar-plus"></i>
                     <span>Event</span>
                 </a>
@@ -110,7 +110,7 @@
 
             <!-- Nav Item - Tables -->
             <li class="nav-item">
-                <a class="nav-link" href="tables.html">
+                <a class="nav-link" href="{{ route('fines') }}">
                     <i class="fas fa-fw fa-table"></i>
                     <span>Fines</span></a>
             </li>
@@ -283,10 +283,12 @@
 
                                             <div class="form-group">
                                                 <label for="department_id">Department:</label>
-                                                <select class="custom-select" id="department_id" name="department_id" required>
+                                                <select class="custom-select" id="department_id" name="department_id"
+                                                    required>
                                                     <option value=""selected disabled>Select Department</option>
                                                     @foreach ($departments as $department)
-                                                        <option value="{{ $department->id }}" {{ old('department_id') == $department->id || (isset($course) && $course->department_id == $department->id) ? 'selected' : '' }}>
+                                                        <option value="{{ $department->id }}"
+                                                            {{ old('department_id') == $department->id || (isset($course) && $course->department_id == $department->id) ? 'selected' : '' }}>
                                                             {{ $department->deptName }}
                                                         </option>
                                                     @endforeach
@@ -298,8 +300,8 @@
                                                 <input type="text" class="form-control" id="courseName"
                                                     name="courseName" required>
                                             </div>
-                                            
-                                            <button type="submit" 
+
+                                            <button type="submit"
                                                 class="btn btn-primary btn-user btn-block">{{ __('Submit') }}</button>
 
                                             <a href="#" class="btn btn-cancel btn-user btn-block">

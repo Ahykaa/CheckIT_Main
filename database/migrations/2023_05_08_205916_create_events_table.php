@@ -18,8 +18,8 @@ return new class extends Migration
             $table->string('eventName');
             $table->string('eventVenue');
             $table->date('eventDate');
-            $table->time('eventTime');
-
+            $table->time('eventTimeStart', 0); // Specify the column length as 0 to store time without seconds
+            $table->time('eventTimeEnd', 0); // Specify the column length as 0 to store time without seconds
             $table->timestamps();
         });
     }

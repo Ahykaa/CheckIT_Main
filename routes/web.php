@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AttendanceController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\HomeController;
@@ -9,6 +10,10 @@ use App\Http\Controllers\DepartmentController;
 use App\Http\Controllers\CourseController;
 use App\Http\Controllers\ActivityLogController;
 use App\Http\Controllers\EventController;
+use App\Http\Controllers\FineController;
+
+
+use App\Http\Controllers\RoleController;
 
 
 Route::get('/', function () {
@@ -18,11 +23,8 @@ Route::get('/', function () {
 Auth::routes();
 
 Route::post('/logout', [LoginController::class, 'logout'])->name('logout');
-
-
-
-
 Route::get('/home', [HomeController::class, 'index'])->name('home');
+
 Route::get('manageUser', [ManageUserController::class, 'index'])->name('manageUser');
 Route::get('manageRole', [ManageRoleController::class, 'index'])->name('manageRole');
 
@@ -44,3 +46,13 @@ Route::get('activityLog', [ActivityLogController::class, 'index'])->name('activi
 
 Route::get('event', [EventController::class, 'index'])->name('event');
 Route::post('eventCreate', [EventController::class, 'create'])->name('event.create');
+
+Route::get('fines', [FineController::class , 'index'])->name('fines');
+Route::get('attendance', [AttendanceController::class, 'attendance'])->name('attendance');
+Route::get('timeIn', [AttendanceController::class, 'insertIn']);
+
+Route::group(['middleware' => ['auth']], function() {
+    Route::resource('roles', RoleController::class);
+    Route::resource('users', UserController::class);
+
+});

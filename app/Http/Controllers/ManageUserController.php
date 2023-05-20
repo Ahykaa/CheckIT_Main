@@ -12,6 +12,7 @@ class ManageUserController extends Controller
     public function index()
     {
         $users = User::with('course', 'department')->get();
+        // dd($users);
         $departments = Department::all();
         $courses = Course::all();
 
@@ -37,7 +38,7 @@ class ManageUserController extends Controller
     public function update(Request $request, $id)
     {
         $user = User::findOrFail($id);
-
+        
         // validate user input
         $request->validate([
             'firstName' => 'required|string|max:255',

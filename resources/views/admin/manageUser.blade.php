@@ -54,7 +54,7 @@
 
             <!-- Nav Item - Dashboard -->
             <li class="nav-item active">
-                <a class="nav-link" href="home#">
+                <a class="nav-link" href="{{ route('home') }}">
                     <i class="fas fa-fw fa-tachometer-alt"></i>
                     <span>Dashboard</span></a>
             </li>
@@ -69,11 +69,10 @@
 
             <!-- Nav Item - Pages Collapse Menu -->
             <li class="nav-item">
-                <a class="nav-link collapsed" href="manageUser">
+                <a class="nav-link collapsed" href="{{ route('manageUser') }}">
                     <i class="fas fa-fw fa-cog"></i>
                     <span>Manage User</span>
                 </a>
-
             </li>
 
             <!-- Nav Item - Utilities Collapse Menu -->
@@ -96,24 +95,26 @@
                     <span>Activity Log</span>
                 </a>
             </li>
+
+            <!-- Divider -->
+            <hr class="sidebar-divider">
+
             <!-- Heading -->
             <div class="sidebar-heading">
                 Activity
             </div>
 
-
             <!-- Nav Item - Pages Collapse Menu -->
             <li class="nav-item">
-                <a class="nav-link collapsed" href="{{ route('event')}}">
+                <a class="nav-link collapsed" href="{{ route('event') }}">
                     <i class="fas fa-fw fa-calendar-plus"></i>
                     <span>Event</span>
                 </a>
-
             </li>
 
             <!-- Nav Item - Tables -->
             <li class="nav-item">
-                <a class="nav-link" href="tables.html">
+                <a class="nav-link" href="{{ route('fines') }}">
                     <i class="fas fa-fw fa-table"></i>
                     <span>Fines</span></a>
             </li>
@@ -248,9 +249,8 @@
                                                 <td class="small-name">{{ $user->firstName }} {{ $user->lastName }}
                                                 </td>
                                                 <td>{{ $user->yrlvl }}</td>
-                                                <td>{{ $user->department->deptName }}</td>
-                                                <!-- Retrieve the related Department model instance using the department() relationship method -->
-                                                <td>{{ $user->course->courseName }}</td>
+                                                <td>{{ ($user->department_name) }}</td>
+                                                <td>{{ $user->courseName }}</td>
                                                 <td>Fines</td>
                                                 <td>
                                                     <a href="{{ route('userView', ['id' => $user->id]) }}"
@@ -301,9 +301,10 @@
                                                                         <button type="button"
                                                                             class="btn btn-secondary"
                                                                             data-dismiss="modal">Cancel</button>
-                                                                            <form action="{{ route('users.softDelete', ['id' => $user->id]) }}"
-                                                                                method="POST"
-                                                                                id="deleteForm{{ $user->id }}">
+                                                                        <form
+                                                                            action="{{ route('users.softDelete', ['id' => $user->id]) }}"
+                                                                            method="POST"
+                                                                            id="deleteForm{{ $user->id }}">
                                                                             @csrf
                                                                             @method('DELETE')
                                                                             <input type="hidden" name="id"
