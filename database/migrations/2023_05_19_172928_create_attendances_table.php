@@ -10,18 +10,20 @@ class CreateAttendancesTable extends Migration
     {
         Schema::create('attendances', function (Blueprint $table) {
             $table->id();
-            $table->unsignedBigInteger('studentId');
-            $table->foreign('studentId')->references('idNum')->on('users');
+            $table->bigInteger('studentId');
             $table->datetime('timeIn');
             $table->datetime('timeOut')->nullable();
-            $table->unsignedBigInteger('eventId')->nullable();
-            $table->foreign('eventId')->references('id')->on('events');
+            $table->foreignId('eventId')->constrained('events');
             $table->timestamps();
         });
     }
 
     public function down()
     {
+        Schema::table('attendances', function (Blueprint $table) {
+            $table->dropForeign(['eventId']);
+            $table->dropColumn('eventId');
+        });
         Schema::dropIfExists('attendances');
     }
 }

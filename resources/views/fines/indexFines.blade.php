@@ -19,7 +19,7 @@
         rel="stylesheet">
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
+
 
     <!-- Custom styles for this template-->
     <link href="{{ asset('css/styles2.css') }}" rel="stylesheet">
@@ -242,17 +242,20 @@
                                             <th>Event Name</th>
                                             <th>Total Student Attendes</th>
                                             <th>Total Fines</th>
-                                            
+
                                         </tr>
                                     </thead>
                                     <tbody>
                                         @foreach ($events as $event)
                                             <tr>
-                                                <td><a href="{{ route('attendance') }}">{{ $event->eventName }}</a></td>
+                                                <td><a
+                                                        href="{{ route('attendance', ['eventId' => $event->id]) }}">{{ $event->eventName }}</a>
+                                                </td>
                                                 <td>2</td>
                                                 <td>100</td>
                                             </tr>
                                         @endforeach
+
                                     </tbody>
                                 </table>
                             </div>

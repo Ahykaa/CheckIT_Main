@@ -233,8 +233,10 @@
                         <div class="card-header py-3">
                             <h6 class="m-0 font-weight-bold bc-green">Student List</h6>
                         </div>
-                        
                         <div class="card-body">
+                            @if ($status)
+                                <div class="alert alert-success">{{ $status }}</div>
+                            @endif
                             <div class="table-responsive">
                                 <table class="table table-bordered" id="dataTable" width="100%" cellspacing="0">
                                     <thead>
@@ -246,29 +248,40 @@
                                             <th>Time Out</th>
                                         </tr>
                                     </thead>
+                                    <tbody>
+                                        @foreach ($users as $user)
+                                            <tr>
+                                                <td>{{ $user->firstName }} {{ $user->lastName }}</td>
+                                                <td>{{ $user->idNum }}</td>
+                                                <td>{{ $user->department_name }}</td>
+                                                <td>{{ $user->timeIn }}</td>
+                                                <td>{{ $user->timeOut }}</td>
+                                            </tr>
+                                        @endforeach
+                                    </tbody>
                                 </table>
                             </div>
                         </div>
+                    </div>
                 </div>
+
+                <!-- End of Main Content -->
             </div>
 
-            <!-- End of Main Content -->
+
+
+            <!-- Footer -->
+            <footer class="sticky-footer bg-white">
+                <div class="container my-auto">
+                    <div class="copyright text-center my-auto">
+                        <span>Copyright &copy; 3rd Year BSIT</span>
+                    </div>
+                </div>
+            </footer>
+            <!-- End of Footer -->
+
         </div>
-
-
-
-        <!-- Footer -->
-        <footer class="sticky-footer bg-white">
-            <div class="container my-auto">
-                <div class="copyright text-center my-auto">
-                    <span>Copyright &copy; 3rd Year BSIT</span>
-                </div>
-            </div>
-        </footer>
-        <!-- End of Footer -->
-
-    </div>
-    <!-- End of Content Wrapper -->
+        <!-- End of Content Wrapper -->
 
     </div>
     <!-- End of Page Wrapper -->

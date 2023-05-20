@@ -250,7 +250,7 @@
                                                 </td>
                                                 <td>{{ $user->yrlvl }}</td>
                                                 <td>{{ ($user->department_name) }}</td>
-                                                <td>{{ $user->courseName }}</td>
+                                                <td>{{ $user->course_name }}</td>
                                                 <td>Fines</td>
                                                 <td>
                                                     <a href="{{ route('userView', ['id' => $user->id]) }}"

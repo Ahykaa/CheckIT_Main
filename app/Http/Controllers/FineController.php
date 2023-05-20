@@ -12,4 +12,8 @@ class FineController extends Controller
         $events =DB::table('events')->get();
         return view('fines.indexFines')->with('events', $events);
     }
+    public function minus()
+    {
+        
+    }
 }

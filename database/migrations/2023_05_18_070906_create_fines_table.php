@@ -15,6 +15,11 @@ return new class extends Migration
     {
         Schema::create('fines', function (Blueprint $table) {
             $table->id();
+            $table->integer('studentId');
+            $table->integer('timeIn');
+            $table->integer('timeOut');
+            $table->integer('totalFine');
+            $table->string('fineStatus');
             $table->timestamps();
         });
     }

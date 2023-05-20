@@ -22,7 +22,10 @@ Route::get('/', function () {
 
 Auth::routes();
 
+
 Route::post('/logout', [LoginController::class, 'logout'])->name('logout');
+Route::get('/getlogout', [LoginController::class, 'logout'])->name('getlogout');
+
 Route::get('/home', [HomeController::class, 'index'])->name('home');
 
 Route::get('manageUser', [ManageUserController::class, 'index'])->name('manageUser');
@@ -48,8 +51,9 @@ Route::get('event', [EventController::class, 'index'])->name('event');
 Route::post('eventCreate', [EventController::class, 'create'])->name('event.create');
 
 Route::get('fines', [FineController::class , 'index'])->name('fines');
-Route::get('attendance', [AttendanceController::class, 'attendance'])->name('attendance');
-Route::get('timeIn', [AttendanceController::class, 'insertIn']);
+Route::get('attendance/{eventId}', [AttendanceController::class, 'attendance'])->name('attendance');
+Route::get('timeIn/{eventId}', [AttendanceController::class, 'insertIn'])->name('timeIn');
+Route::get('timeOut/{eventId}', [AttendanceController::class, 'insertOut'])->name('timeOut');
 
 Route::group(['middleware' => ['auth']], function() {
     Route::resource('roles', RoleController::class);
