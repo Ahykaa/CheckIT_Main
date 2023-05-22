@@ -1797,6 +1797,7 @@ pre code {
     align-items: center;
     gap: 10px;
     margin-top: 10px;
+    
 }
 .table {
     width: 100%;
@@ -2695,7 +2696,7 @@ textarea.form-control.is-invalid {
     padding: .375rem .75rem;
     font-size: 1rem;
     line-height: 1.5;
-    border-radius: .35rem;
+    border-radius: .45rem;
     transition: color .15s ease-in-out, background-color .15s ease-in-out, border-color .15s ease-in-out, box-shadow .15s ease-in-out
 }
 
@@ -11295,6 +11296,7 @@ a:focus {
     justify-content: center
 }
 
+
 .border-left-primary {
     border-left: .25rem solid #4e73df !important
 }
@@ -12064,7 +12066,8 @@ a:focus {
 
 .btn-icon-split .text {
     display: inline-block;
-    padding: .255rem .55rem
+    padding: .255rem .55rem;
+    border-radius: .45rem;
 }
 
 .btn-group-sm>.btn-icon-split.btn .icon,

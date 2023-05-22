@@ -249,8 +249,8 @@
                                                 <td class="small-name">{{ $user->firstName }} {{ $user->lastName }}
                                                 </td>
                                                 <td>{{ $user->yrlvl }}</td>
-                                                <td>{{ ($user->department_name) }}</td>
-                                                <td>{{ $user->course_name }}</td>
+                                                <td>{{ $user->department->deptName }}</td>
+                                                <td>{{ $user->course->courseName }}</td>
                                                 <td>Fines</td>
                                                 <td>
                                                     <a href="{{ route('userView', ['id' => $user->id]) }}"
@@ -260,13 +260,15 @@
                                                         </span>
                                                         <span class="text">View</span>
                                                     </a>
-                                                    <a href="{{ route('userEdit', ['id' => $user->id]) }}"
-                                                        class="btn btn-cancel btn-icon-split">
-                                                        <span class="icon text-white-50">
-                                                            <i class="bi bi-pencil-square"></i>
-                                                        </span>
-                                                        <span class="text">Edit</span>
-                                                    </a>
+                                                    <div class="btn-group">
+                                                        <a href="{{ route('userEdit', ['id' => $user->id]) }}"
+                                                            class="btn btn-cancel btn-icon-split">
+                                                            <span class="icon text-white-50">
+                                                                <i class="bi bi-pencil-square"></i>
+                                                            </span>
+                                                            <span class="text">Edit</span>
+                                                        </a>
+                                                    </div>
 
                                                     <div class="btn-group">
                                                         <!-- Button trigger modal -->
@@ -279,7 +281,7 @@
                                                             </span>
                                                             <span class="text">Inactive</span>
                                                         </button>
-
+                                                    </div>
                                                         <!-- Modal -->
                                                         <div class="modal fade" id="deleteModal{{ $user->id }}"
                                                             tabindex="-1" role="dialog"
@@ -316,7 +318,7 @@
                                                                 </div>
                                                             </div>
                                                         </div>
-                                                    </div>
+                                                    
                                                 </td>
                                             </tr>
                                         @endforeach
@@ -324,14 +326,9 @@
                                 </table>
                             </div>
                         </div>
-
                     </div>
                 </div>
 
-
-                <!-- /.container-fluid -->
-
-            </div>
             <!-- End of Main Content -->
 
             <!-- Footer -->
@@ -386,6 +383,7 @@
             modal.find('form').attr('action', '/users/' + id)
         })
     </script>
+
 
     <!-- Bootstrap core JavaScript-->
     <script src="{{ asset('vendor/jquery/jquery.min.js') }}"></script>
