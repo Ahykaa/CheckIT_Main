@@ -240,7 +240,7 @@
                                     <thead>
                                         <tr>
                                             <th>Event Name</th>
-                                            <th>Total Student Attendes</th>
+                                            <th>Total Student Attendees</th>
                                             <th>Total Fines</th>
 
                                         </tr>
@@ -248,14 +248,13 @@
                                     <tbody>
                                         @foreach ($events as $event)
                                             <tr>
-                                                <td><a
+                                                <td class="small-name"><a
                                                         href="{{ route('attendance', ['eventId' => $event->id]) }}">{{ $event->eventName }}</a>
                                                 </td>
-                                                <td>2</td>
-                                                <td>100</td>
+                                                <td>{{ $attendeesCounts[$event->id] }}</td>
+                                                <td>{{ $totalFines[$event->id] ?? 0 }}</td> <!-- Display total fines for the specific event -->
                                             </tr>
                                         @endforeach
-
                                     </tbody>
                                 </table>
                             </div>

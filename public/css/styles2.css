@@ -9,7 +9,7 @@
  * Copyright 2011-2021 Twitter, Inc.
  * Licensed under MIT (https://github.com/twbs/bootstrap/blob/main/LICENSE)
  */
- :root {
+:root {
     --blue: #4e73df;
     --indigo: #6610f2;
     --purple: #6f42c1;
@@ -454,6 +454,7 @@ hr {
     border: 0;
     border-top: 1px solid rgba(0, 0, 0, .1)
 }
+
 .small-name {
     text-transform: capitalize;
 }
@@ -461,6 +462,7 @@ hr {
 .small-name::first-letter {
     text-transform: uppercase;
 }
+
 .small {
     text-transform: capitalize;
 }
@@ -1791,14 +1793,16 @@ pre code {
         margin-left: 91.66667%
     }
 }
+
 .btn-group {
     display: flex;
     justify-content: center;
     align-items: center;
     gap: 10px;
     margin-top: 10px;
-    
+
 }
+
 .table {
     width: 100%;
     margin-bottom: 1rem;
@@ -2146,7 +2150,8 @@ pre code {
 .table-responsive>.table-bordered {
     border: 0
 }
-.form-select{
+
+.form-select {
     display: block;
     width: 100%;
     font-size: 1rem;
@@ -2730,16 +2735,19 @@ a.btn.disabled,
 fieldset:disabled a.btn {
     pointer-events: none
 }
-.btn-cancel{
+
+.btn-cancel {
     color: #fff;
     background-color: #4e73df;
     border-color: #4e73df
 }
+
 .btn-cancel:hover {
     color: #fff;
     background-color: #2749af;
     border-color: #2653d4
 }
+
 .btn-primary {
     color: #fff;
     background-color: #65eb99;
@@ -4678,7 +4686,7 @@ input[type=submit].btn-block {
     .navbar-expand-sm>.container-xl {
         padding-right: 0;
         padding-left: 0;
-        
+
     }
 }
 
@@ -10805,18 +10813,23 @@ button.bg-dark:hover {
 .text-white {
     color: #fff !important
 }
-.text-black{
-    color:#000 !important
+
+.text-black {
+    color: #000 !important
 }
+
 .text-primary {
     color: #4e73df !important
 }
+
 .bc-green {
     color: #1da926 !important
 }
+
 .light-green {
     color: #65eb99 !important
 }
+
 a.text-primary:focus,
 a.text-primary:hover {
     color: #224abe !important
@@ -12159,6 +12172,7 @@ a:focus {
         height: calc(20rem - 43px) !important
     }
 }
+
 .back-link-edit {
     display: flex;
     align-items: center;
@@ -12166,17 +12180,18 @@ a:focus {
     text-decoration: none;
     padding-left: 10px;
 }
-    
+
 .back-link-edit:hover {
     color: #1da926;
     text-decoration: none;
 }
-    
+
 .back-link-edit i {
     margin-right: 10px;
-    font-size: 30px !important; 
-    margin-top: 5px; 
+    font-size: 30px !important;
+    margin-top: 5px;
 }
+
 .back-link {
     display: flex;
     align-items: center;
@@ -12193,11 +12208,26 @@ a:focus {
     margin-right: 50px;
     font-size: 30px;
 }
+
 /* date and time */
-#datepicker{width:180px; margin: 0 20px 20px 20px;}
-#datepicker > span:hover{cursor: pointer;}
-#datepicker1{width:180px; margin: 0 20px 20px 20px;}
-#datepicker1 > span:hover{cursor: pointer;}
+#datepicker {
+    width: 180px;
+    margin: 0 20px 20px 20px;
+}
+
+#datepicker>span:hover {
+    cursor: pointer;
+}
+
+#datepicker1 {
+    width: 180px;
+    margin: 0 20px 20px 20px;
+}
+
+#datepicker1>span:hover {
+    cursor: pointer;
+}
+
 .bg-login-image {
     background: url(../assets/img/bclogo.png);
     background-position: center;
@@ -12221,12 +12251,14 @@ a:focus {
 form.user .custom-checkbox.small label {
     line-height: 1.5rem
 }
+
 /* Register input box */
 form.user .form-control-register {
     font-size: .8rem;
     /* border-radius: 10rem; */
     padding: 1rem;
 }
+
 form.user .form-control-user {
     font-size: .8rem;
     border-radius: 10rem;
@@ -12712,3 +12744,5 @@ footer.sticky-footer .copyright {
 body.sidebar-toggled footer.sticky-footer {
     width: 100%
 }
+
+

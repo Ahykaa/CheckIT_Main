@@ -51,7 +51,10 @@ Route::get('event', [EventController::class, 'index'])->name('event');
 Route::post('eventCreate', [EventController::class, 'create'])->name('event.create');
 
 Route::get('fines', [FineController::class , 'index'])->name('fines');
+Route::get('totalFines', [FineController::class, 'totalFines'])->name('totalFines');
+
 Route::get('attendance/{eventId}', [AttendanceController::class, 'attendance'])->name('attendance');
+
 Route::get('timeIn/{eventId}', [AttendanceController::class, 'insertIn'])->name('timeIn');
 Route::get('timeOut/{eventId}', [AttendanceController::class, 'insertOut'])->name('timeOut');
 

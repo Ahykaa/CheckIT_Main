@@ -11,8 +11,8 @@ class CreateAttendancesTable extends Migration
         Schema::create('attendances', function (Blueprint $table) {
             $table->id();
             $table->bigInteger('studentId');
-            $table->datetime('timeIn');
-            $table->datetime('timeOut')->nullable();
+            $table->time('timeIn');
+            $table->time('timeOut')->nullable();
             $table->foreignId('eventId')->constrained('events');
             $table->timestamps();
         });

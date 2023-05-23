@@ -58,7 +58,7 @@ class User extends Authenticatable
 
     public function course()
     {
-        return $this->belongsTo(Course::class, 'course_name', 'id');
+        return $this->belongsTo(Course::class, 'course_name', 'id', 'courseName');
     }
 
     public function department()

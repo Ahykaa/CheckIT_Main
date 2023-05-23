@@ -225,9 +225,13 @@
                     <div class="d-sm-flex align-items-center justify-content-between mb-4">
                         <a href="{{ route('fines') }}" class="back-link-edit">
                             <i class="bi bi-arrow-left-circle back-link-edit"></i>
-                            <h1 class="h3 mb-0 text-gray-800">Attendance</h1>
+                            <h1 class="h3 mb-0 text-gray-800 small-name">Attendance for {{ $eventName }}</h1>
                         </a>
                     </div>
+                    <h5 class="mb-0 text-gray-800">Date: {{ $eventDate }}</h5>
+                    <h5 class="mb-0 text-gray-800">Time Start: {{ $eventTimeStart }} </h5>
+                    <h5 class="mb-0 text-gray-800">Time End: {{ $eventTimeEnd }} </h5>
+                
                     {{-- Student Information --}}
                     <div class="card shadow mb-4">
                         <div class="card-header py-3">
@@ -243,20 +247,26 @@
                                         <tr>
                                             <th>Name of Student</th>
                                             <th>School ID</th>
-                                            <th>Department</th>
+                                            <th>Course</th>
                                             <th>Time In</th>
                                             <th>Time Out</th>
                                         </tr>
                                     </thead>
                                     <tbody>
                                         @foreach ($users as $user)
-                                            <tr>
-                                                <td>{{ $user->firstName }} {{ $user->lastName }}</td>
-                                                <td>{{ $user->idNum }}</td>
-                                                <td>{{ $user->department_name }}</td>
-                                                <td>{{ $user->timeIn }}</td>
-                                                <td>{{ $user->timeOut }}</td>
-                                            </tr>
+                                        <tr>
+                                            <td class="small-name">{{ $user->firstName }} {{ $user->lastName }}</td>
+                                            <td>{{ $user->idNum }}</td>
+                                            <td>{{ $user->course_name }}</td>
+                                            <td>{{ date('h:i A', strtotime($user->timeIn)) }}</td>
+                                            <td>
+                                                @if ($user->timeOut)
+                                                    {{ date('h:i A', strtotime($user->timeOut)) }}
+                                                @else
+                                                    Not signed out yet
+                                                @endif
+                                            </td>
+                                        </tr>
                                         @endforeach
                                     </tbody>
                                 </table>

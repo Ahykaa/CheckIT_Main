@@ -15,7 +15,7 @@ return new class extends Migration
     {
         Schema::create('fines', function (Blueprint $table) {
             $table->id();
-            $table->integer('studentId');
+            $table->foreignId('studentId')->constrained('users');
             $table->integer('timeIn');
             $table->integer('timeOut');
             $table->integer('totalFine');
@@ -31,6 +31,10 @@ return new class extends Migration
      */
     public function down()
     {
+        Schema::table('fines', function (Blueprint $table) {
+            $table->dropForeign(['studentId']);
+            $table->dropColumn('studentId');
+        });
         Schema::dropIfExists('fines');
     }
 };
