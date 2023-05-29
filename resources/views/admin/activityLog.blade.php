@@ -54,7 +54,7 @@
 
             <!-- Nav Item - Dashboard -->
             <li class="nav-item active">
-                <a class="nav-link" href="{{ route('home') }}">
+                <a class="nav-link" href="{{ route('admin.dashboard') }}">
                     <i class="fas fa-fw fa-tachometer-alt"></i>
                     <span>Dashboard</span></a>
             </li>
@@ -67,19 +67,18 @@
                 Admin
             </div>
 
-            <!-- Nav Item - Pages Collapse Menu -->
             <li class="nav-item">
-                <a class="nav-link collapsed" href="{{ route('manageUser') }}">
-                    <i class="fas fa-fw fa-cog"></i>
+                <a class="nav-link collapsed" href="{{ route('manageRole') }}">
+                    <i class="fas fa-fw fa-wrench"></i>
                     <span>Manage User</span>
                 </a>
             </li>
 
-            <!-- Nav Item - Utilities Collapse Menu -->
+            <!-- Nav Item - Pages Collapse Menu -->
             <li class="nav-item">
-                <a class="nav-link collapsed" href="{{ route('manageRole') }}">
-                    <i class="fas fa-fw fa-wrench"></i>
-                    <span>Manage Roles</span>
+                <a class="nav-link collapsed" href="{{ route('manageUser') }}">
+                    <i class="fas fa-fw fa-cog"></i>
+                    <span>Student Information</span>
                 </a>
             </li>
 

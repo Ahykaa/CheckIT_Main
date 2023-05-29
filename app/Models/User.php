@@ -12,6 +12,7 @@ use Spatie\Permission\Traits\HasRoles;
 use Laravel\Sanctum\HasApiTokens;
 use App\Models\Course;
 use App\Models\Department;
+use App\Models\Role;
 
 
 class User extends Authenticatable
@@ -35,6 +36,7 @@ class User extends Authenticatable
         'yrlvl',
         'department_name',
         'course_name',
+        'role',
     ];
 
     /**
@@ -74,6 +76,10 @@ class User extends Authenticatable
     public function attendances()
     {
         return $this->hasMany(Attendance::class, 'studentId','idnum', );
+    }
+    public function roles()
+    {
+        return $this->belongsToMany(Role::class);
     }
 }
 

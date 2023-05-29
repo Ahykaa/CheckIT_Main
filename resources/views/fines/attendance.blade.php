@@ -54,7 +54,7 @@
 
             <!-- Nav Item - Dashboard -->
             <li class="nav-item active">
-                <a class="nav-link" href="{{ route('home') }}">
+                <a class="nav-link" href="{{ route('admin.dashboard') }}">
                     <i class="fas fa-fw fa-tachometer-alt"></i>
                     <span>Dashboard</span></a>
             </li>
@@ -67,19 +67,18 @@
                 Admin
             </div>
 
-            <!-- Nav Item - Pages Collapse Menu -->
             <li class="nav-item">
-                <a class="nav-link collapsed" href="{{ route('manageUser') }}">
-                    <i class="fas fa-fw fa-cog"></i>
+                <a class="nav-link collapsed" href="{{ route('manageRole') }}">
+                    <i class="fas fa-fw fa-wrench"></i>
                     <span>Manage User</span>
                 </a>
             </li>
 
-            <!-- Nav Item - Utilities Collapse Menu -->
+            <!-- Nav Item - Pages Collapse Menu -->
             <li class="nav-item">
-                <a class="nav-link collapsed" href="{{ route('manageRole') }}">
-                    <i class="fas fa-fw fa-wrench"></i>
-                    <span>Manage Roles</span>
+                <a class="nav-link collapsed" href="{{ route('manageUser') }}">
+                    <i class="fas fa-fw fa-cog"></i>
+                    <span>Student Information</span>
                 </a>
             </li>
 
@@ -231,7 +230,7 @@
                     <h5 class="mb-0 text-gray-800">Date: {{ $eventDate }}</h5>
                     <h5 class="mb-0 text-gray-800">Time Start: {{ $eventTimeStart }} </h5>
                     <h5 class="mb-0 text-gray-800">Time End: {{ $eventTimeEnd }} </h5>
-                
+
                     {{-- Student Information --}}
                     <div class="card shadow mb-4">
                         <div class="card-header py-3">
@@ -254,19 +253,20 @@
                                     </thead>
                                     <tbody>
                                         @foreach ($users as $user)
-                                        <tr>
-                                            <td class="small-name">{{ $user->firstName }} {{ $user->lastName }}</td>
-                                            <td>{{ $user->idNum }}</td>
-                                            <td>{{ $user->course_name }}</td>
-                                            <td>{{ date('h:i A', strtotime($user->timeIn)) }}</td>
-                                            <td>
-                                                @if ($user->timeOut)
-                                                    {{ date('h:i A', strtotime($user->timeOut)) }}
-                                                @else
-                                                    Not signed out yet
-                                                @endif
-                                            </td>
-                                        </tr>
+                                            <tr>
+                                                <td class="small-name">{{ $user->firstName }} {{ $user->lastName }}
+                                                </td>
+                                                <td>{{ $user->idNum }}</td>
+                                                <td>{{ $user->courseName }}</td>
+                                                <td>{{ date('h:i A', strtotime($user->timeIn)) }}</td>
+                                                <td>
+                                                    @if ($user->timeOut)
+                                                        {{ date('h:i A', strtotime($user->timeOut)) }}
+                                                    @else
+                                                        Not signed out yet
+                                                    @endif
+                                                </td>
+                                            </tr>
                                         @endforeach
                                     </tbody>
                                 </table>

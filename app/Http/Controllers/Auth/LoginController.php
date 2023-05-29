@@ -33,16 +33,20 @@ class LoginController extends Controller
     {
         $credentials = $request->only('idNum', 'password');
 
-        if (Auth::attempt(['idNum' => $request->idNum, 'password' => $request->password])) {
-            // authentication passed
-            return redirect()->intended('home');
+        if (Auth::attempt($credentials)) {
+            $user = Auth::user();
+
+            if ($user->role == 'student') {
+                return redirect()->route('student.dashboard');
+            } else {
+                return redirect()->route('admin.dashboard');
+            }
         }
 
         return back()->withErrors([
             'idNum' => 'The provided credentials do not match our records.',
         ]);
     }
-
     public function logout(Request $request)
     {
         $this->guard()->logout();

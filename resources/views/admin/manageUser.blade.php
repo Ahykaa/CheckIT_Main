@@ -54,7 +54,7 @@
 
             <!-- Nav Item - Dashboard -->
             <li class="nav-item active">
-                <a class="nav-link" href="{{ route('home') }}">
+                <a class="nav-link" href="{{ route('admin.dashboard') }}">
                     <i class="fas fa-fw fa-tachometer-alt"></i>
                     <span>Dashboard</span></a>
             </li>
@@ -67,19 +67,18 @@
                 Admin
             </div>
 
-            <!-- Nav Item - Pages Collapse Menu -->
             <li class="nav-item">
-                <a class="nav-link collapsed" href="{{ route('manageUser') }}">
-                    <i class="fas fa-fw fa-cog"></i>
+                <a class="nav-link collapsed" href="{{ route('manageRole') }}">
+                    <i class="fas fa-fw fa-wrench"></i>
                     <span>Manage User</span>
                 </a>
             </li>
 
-            <!-- Nav Item - Utilities Collapse Menu -->
+            <!-- Nav Item - Pages Collapse Menu -->
             <li class="nav-item">
-                <a class="nav-link collapsed" href="{{ route('manageRole') }}">
-                    <i class="fas fa-fw fa-wrench"></i>
-                    <span>Manage Roles</span>
+                <a class="nav-link collapsed" href="{{ route('manageUser') }}">
+                    <i class="fas fa-fw fa-cog"></i>
+                    <span>Student Information</span>
                 </a>
             </li>
 
@@ -223,7 +222,7 @@
 
                 <div class="container-fluid">
                     <div class="d-sm-flex align-items-center justify-content-between mb-4">
-                        <h1 class="h3 mb-0 text-gray-800">Manage User</h1>
+                        <h1 class="h3 mb-0 text-gray-800">Student Information</h1>
                     </div>
                     {{-- List of Student --}}
                     <div class="card shadow mb-4">
@@ -245,83 +244,71 @@
                                     </thead>
                                     <tbody>
                                         @foreach ($users as $user)
+                                        @if ($user->role === 'student')
                                             <tr>
-                                                <td class="small-name">{{ $user->firstName }} {{ $user->lastName }}
-                                                </td>
+                                                <td class="small-name">{{ $user->firstName }} {{ $user->lastName }}</td>
                                                 <td>{{ $user->yrlvl }}</td>
                                                 <td>{{ $user->department->deptName }}</td>
                                                 <td>{{ $user->course->courseName }}</td>
                                                 <td>Fines</td>
                                                 <td>
-                                                    <a href="{{ route('userView', ['id' => $user->id]) }}"
-                                                        class="btn btn-primary btn-icon-split">
+                                                    <a href="{{ route('userView', ['id' => $user->id]) }}" class="btn btn-primary btn-icon-split">
                                                         <span class="icon text-white-50">
                                                             <i class="bi bi-view-list"></i>
                                                         </span>
                                                         <span class="text">View</span>
                                                     </a>
                                                     <div class="btn-group">
-                                                        <a href="{{ route('userEdit', ['id' => $user->id]) }}"
-                                                            class="btn btn-cancel btn-icon-split">
+                                                        <a href="{{ route('userEdit', ['id' => $user->id]) }}" class="btn btn-cancel btn-icon-split">
                                                             <span class="icon text-white-50">
                                                                 <i class="bi bi-pencil-square"></i>
                                                             </span>
                                                             <span class="text">Edit</span>
                                                         </a>
                                                     </div>
-
+                                    
                                                     <div class="btn-group">
                                                         <!-- Button trigger modal -->
-                                                        <button type="button" class="btn btn-danger btn-icon-split"
-                                                            data-toggle="modal"
-                                                            data-target="#deleteModal{{ $user->id }}"
-                                                            data-id="{{ $user->id }}">
+                                                        <button type="button" class="btn btn-danger btn-icon-split" data-toggle="modal"
+                                                            data-target="#deleteModal{{ $user->id }}" data-id="{{ $user->id }}">
                                                             <span class="icon text-white-50">
                                                                 <i class="bi bi-person-dash"></i>
                                                             </span>
                                                             <span class="text">Inactive</span>
                                                         </button>
                                                     </div>
-                                                        <!-- Modal -->
-                                                        <div class="modal fade" id="deleteModal{{ $user->id }}"
-                                                            tabindex="-1" role="dialog"
-                                                            aria-labelledby="deleteModalLabel" aria-hidden="true">
-                                                            <div class="modal-dialog" role="document">
-                                                                <div class="modal-content">
-                                                                    <div class="modal-header">
-                                                                        <h5 class="modal-title" id="deleteModalLabel">
-                                                                            Inactive Student</h5>
-                                                                        <button type="button" class="close"
-                                                                            data-dismiss="modal" aria-label="Close">
-                                                                            <span aria-hidden="true">&times;</span>
-                                                                        </button>
-                                                                    </div>
-                                                                    <div class="modal-body">
-                                                                        Are you sure you want to inactive this student?
-                                                                    </div>
-                                                                    <div class="modal-footer">
-                                                                        <button type="button"
-                                                                            class="btn btn-secondary"
-                                                                            data-dismiss="modal">Cancel</button>
-                                                                        <form
-                                                                            action="{{ route('users.softDelete', ['id' => $user->id]) }}"
-                                                                            method="POST"
-                                                                            id="deleteForm{{ $user->id }}">
-                                                                            @csrf
-                                                                            @method('DELETE')
-                                                                            <input type="hidden" name="id"
-                                                                                value="{{ $user->id }}">
-                                                                            <button type="submit"
-                                                                                class="btn btn-danger">Inactive</button>
-                                                                        </form>
-                                                                    </div>
+                                                    <!-- Modal -->
+                                                    <div class="modal fade" id="deleteModal{{ $user->id }}" tabindex="-1" role="dialog"
+                                                        aria-labelledby="deleteModalLabel" aria-hidden="true">
+                                                        <div class="modal-dialog" role="document">
+                                                            <div class="modal-content">
+                                                                <div class="modal-header">
+                                                                    <h5 class="modal-title" id="deleteModalLabel">Inactive Student</h5>
+                                                                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                                                        <span aria-hidden="true">&times;</span>
+                                                                    </button>
+                                                                </div>
+                                                                <div class="modal-body">
+                                                                    Are you sure you want to inactive this student?
+                                                                </div>
+                                                                <div class="modal-footer">
+                                                                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+                                                                    <form action="{{ route('users.softDelete', ['id' => $user->id]) }}" method="POST"
+                                                                        id="deleteForm{{ $user->id }}">
+                                                                        @csrf
+                                                                        @method('DELETE')
+                                                                        <input type="hidden" name="id" value="{{ $user->id }}">
+                                                                        <button type="submit" class="btn btn-danger">Inactive</button>
+                                                                    </form>
                                                                 </div>
                                                             </div>
                                                         </div>
-                                                    
+                                                    </div>
                                                 </td>
                                             </tr>
-                                        @endforeach
+                                        @endif
+                                    @endforeach
+                                    
                                     </tbody>
                                 </table>
                             </div>

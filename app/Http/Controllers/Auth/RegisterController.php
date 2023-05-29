@@ -13,19 +13,9 @@ use App\Models\Department;
 use App\Models\Course;
 
 
+
 class RegisterController extends Controller
 {
-    /*
-    |--------------------------------------------------------------------------
-    | Register Controller
-    |--------------------------------------------------------------------------
-    |
-    | This controller handles the registration of new users as well as their
-    | validation and creation. By default this controller uses a trait to
-    | provide this functionality without requiring any additional code.
-    |
-    */
-
     use RegistersUsers;
 
     /**
@@ -55,13 +45,13 @@ class RegisterController extends Controller
     {
         return Validator::make($request, [
             'firstName' => ['required', 'string', 'max:255'],
-            'middleName' => ['nullable', 'string',  'max:255'],
+            'middleName' => ['nullable', 'string', 'max:255'],
             'lastName' => ['required', 'string', 'max:255'],
             'suffix' => ['nullable', 'string', 'max:255'],
             'gender' => ['required', 'string', 'in:male,female'],
             'idNum' => ['required', 'string', 'regex:/[89]\d{5}/'],
             'email' => ['required', 'string', 'max:255', 'unique:users'],
-            'password' => ['required', 'string', 'min:8', 'confirmed'],
+            'password' => ['required', 'string', 'min:8', 'confirmed', 'regex:/^(?=.*[A-Z!@#$%^&*]).+$/'],
             'yrlvl' => ['required', 'string', 'in:1st,2nd,3rd,4th'],
             'department_name' => ['required', 'string'],
             'course_name' => ['required', 'string'],
@@ -71,30 +61,39 @@ class RegisterController extends Controller
     /**
      * Create a new user instance after a valid registration.
      *
-     * @param  array  $data
+     * @param  array  $request
      * @return \App\Models\User
      */
     protected function create(array $request)
     {
-        return User::create([
-            'firstName' => $request['firstName'],
-            'lastName' => $request['lastName'],
-            'suffix' => $request['suffix'],
-            'gender' => $request['gender'],
-            'idNum' => $request['idNum'],
-            'email' => $request['email'],
-            'password' => Hash::make($request['password']),
-            'yrlvl' => $request['yrlvl'],
-            'department_name' => $request['department_name'],
-            'course_name' => $request['course_name'],
+        $request = new Request($request);
+    
+        $user = User::create([
+            'firstName' => $request->input('firstName'),
+            'lastName' => $request->input('lastName'),
+            'suffix' => $request->input('suffix'),
+            'gender' => $request->input('gender'),
+            'idNum' => $request->input('idNum'),
+            'email' => $request->input('email'),
+            'password' => Hash::make($request->input('password')),
+            'yrlvl' => $request->input('yrlvl'),
+            'department_name' => $request->input('department_name'),
+            'course_name' => $request->input('course_name'),
         ]);
+
+    
+        return $user;
     }
+    
+
     public function showRegistrationForm()
-{
-    $departments = Department::all();
-    $courses = Course::all();
+    {
+        $departments = Department::all();
+        $courses = Course::all();
 
-    return view('auth.register', compact('departments', 'courses'));
-}
+        return view('auth.register', compact('departments', 'courses'));
+    }
 
+    
+    
 }

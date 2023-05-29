@@ -47,11 +47,10 @@
 
             <!-- Nav Item - Dashboard -->
             <li class="nav-item active">
-                <a class="nav-link" href="{{ route('home') }}">
+                <a class="nav-link" href="{{ route('admin.dashboard') }}">
                     <i class="fas fa-fw fa-tachometer-alt"></i>
                     <span>Dashboard</span></a>
             </li>
-
             <!-- Divider -->
             <hr class="sidebar-divider">
 
@@ -60,19 +59,18 @@
                 Admin
             </div>
 
-            <!-- Nav Item - Pages Collapse Menu -->
             <li class="nav-item">
-                <a class="nav-link collapsed" href="{{ route('manageUser') }}">
-                    <i class="fas fa-fw fa-cog"></i>
+                <a class="nav-link collapsed" href="{{ route('manageRole') }}">
+                    <i class="fas fa-fw fa-wrench"></i>
                     <span>Manage User</span>
                 </a>
             </li>
 
-            <!-- Nav Item - Utilities Collapse Menu -->
+            <!-- Nav Item - Pages Collapse Menu -->
             <li class="nav-item">
-                <a class="nav-link collapsed" href="{{ route('manageRole') }}">
-                    <i class="fas fa-fw fa-wrench"></i>
-                    <span>Manage Roles</span>
+                <a class="nav-link collapsed" href="{{ route('manageUser') }}">
+                    <i class="fas fa-fw fa-cog"></i>
+                    <span>Student Information</span>
                 </a>
             </li>
 
@@ -218,7 +216,7 @@
 
                     <!-- Page Heading -->
                     <div class="d-sm-flex align-items-center justify-content-between mb-4">
-                        <h1 class="h3 mb-0 text-gray-800">Manage Role</h1>
+                        <h1 class="h3 mb-0 text-gray-800">Manage User</h1>
                     </div>
 
                     <div class="row">
@@ -226,46 +224,96 @@
                         <div class="col-lg-6">
 
                             <!-- Basic Card Example -->
-                            <div class="card shadow mb-4">
+                            <div class="card shadow mb-4">      
                                 <div class="card-header py-3">
-                                    <h5 class="m-0 font-weight-bold bc-green">Edit Admin Account</h5>
+                                    <h5 class="m-0 font-weight-bold bc-green">Create Admin Account</h5>
                                 </div>
-                                <form action="">
+                                <form method="POST" action="{{ route('getmanageRole') }}">
                                     <div class="card-body">
                                         <div class="form-group row">
                                             <div class="col-sm-6 mb-3 mb-sm-0">
-                                                <input type="text" class="form-control form-control-user"
-                                                    id="userFname" placeholder="First Name">
+                                                <input type="text"
+                                                    class="form-control form-control-user
+                                                @error('name') is-invalid @enderror"
+                                                    name="firstName" value="{{ old('firstName') }}" required
+                                                    id="firstName" autocomplete="firstName" autofocus
+                                                    placeholder="First Name*">
+                                                @error('fistName')
+                                                    <span class="invalid-feedback" role="alert">
+                                                        <strong>{{ $message }}</strong>
+                                                    </span>
+                                                @enderror
                                             </div>
                                             <div class="col-sm-6 mb-3 mb-sm-0">
-                                                <input type="text" class="form-control form-control-user"
-                                                    id="userLname" placeholder="Last Name">
+                                                <input type="text"
+                                                    class="form-control form-control-user @error('name') is-invalid @enderror"
+                                                    name="lastName" value="{{ old('lastName') }}" required
+                                                    autocomplete="lastName" autofocus id="lastName"
+                                                    placeholder="Last Name*">
+                                                @error('lastName')
+                                                    <span class="invalid-feedback" role="alert">
+                                                        <strong>{{ $message }}</strong>
+                                                    </span>
+                                                @enderror
                                             </div>
                                         </div>
 
                                         <div class="form-group row">
                                             <div class="col">
-                                                <input type="email" class="form-control form-control-user"
-                                                    id="userEmail" placeholder="Email Address">
+                                                <input type="email"
+                                                    class="form-control form-control-user @error('email') is-invalid @enderror"
+                                                    name="email" value="{{ old('email') }}" required
+                                                    autocomplete="email" placeholder="Email Address*">
+
+                                                @error('email')
+                                                    <span class="invalid-feedback" role="alert">
+                                                        <strong>{{ $message }}</strong>
+                                                    </span>
+                                                @enderror
                                             </div>
                                         </div>
-
                                         <div class="form-group row">
                                             <div class="col-sm-6 mb-3 mb-sm-0">
-                                                <input type="text" class="form-control form-control-user"
-                                                    id="userDepartment" placeholder="Department">
+                                                <input
+                                                    class="form-control form-control-user @error('idNum') is-invalid @enderror"
+                                                    name="idNum" value="{{ old('idNum') }}" required
+                                                    autocomplete="idNum" pattern="[89]\d{5}" id="idNum"
+                                                    placeholder="Admin ID*">
+                                                @error('idNum')
+                                                    <span class="invalid-feedback" role="alert">
+                                                        <strong>{{ $message }}</strong>
+                                                    </span>
+                                                @enderror
                                             </div>
+
                                             <div class="col-sm-6 mb-3 mb-sm-0">
-                                                <input type="text" class="form-control form-control-user"
-                                                    id="userCourse" placeholder="Course">
+                                                <input id="password" type="password"
+                                                    class="form-control form-control-user @error('password') is-invalid @enderror"
+                                                    name="password" required autocomplete="new-password"
+                                                    placeholder="Password*">
+                                                @error('password')
+                                                    <span class="invalid-feedback" role="alert">
+                                                        <strong>{{ $message }}</strong>
+                                                    </span>
+                                                @enderror
                                             </div>
+
                                         </div>
 
                                         <div class="form-group row">
                                             <div class="col-sm-6 mb-3 mb-sm-0">
                                                 <select
-                                                    class="form-control form-control-user @error('gender') is-invalid @enderror"
-                                                    name="gender" required id="userPosition" aria-label="Gender">
+                                                    class="form-control form-control-user @error('role') is-invalid @enderror"
+                                                    name="role" required id="role" aria-label="role">
+                                                    <option value="" selected disabled>Select Role</option>
+                                                    <option value="president">Admin</option>
+                                                </select>
+                                            </div>
+
+                                            <div class="col-sm-6 mb-3 mb-sm-0">
+                                                <select
+                                                    class="form-control form-control-user @error('position') is-invalid @enderror"
+                                                    name="position" required id="position" aria-label="position">
                                                     <option value="" selected disabled>Select Position</option>
                                                     <option value="president">President</option>
                                                     <option value="treasurer">Treasurer</option>
@@ -277,9 +325,9 @@
                                         </div>
 
 
-                                        <a href="#" class="btn btn-primary btn-user btn-block">
-                                            Save
-                                        </a>
+                                        <button type="submit" class="btn btn-primary btn-user btn-block">
+                                            {{ __('Register') }}
+                                        </button>
                                         <a href="#" class="btn btn-cancel btn-user btn-block">
                                             Cancel
                                         </a>

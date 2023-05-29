@@ -21,7 +21,14 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
     <!-- Custom styles for this template-->
-    <link href="css/styles2.css" rel="stylesheet">
+    <link href="{{ asset('css/styles2.css') }}" rel="stylesheet">
+
+
+    {{-- Boostrap Icons --}}
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.5.0/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- Custom styles for this page -->
+    <link href="{{ asset('vendor/datatables/dataTables.bootstrap4.min.css') }}" rel="stylesheet">
 
 </head>
 
@@ -47,7 +54,7 @@
 
             <!-- Nav Item - Dashboard -->
             <li class="nav-item active">
-                <a class="nav-link" href="{{ route('home') }}">
+                <a class="nav-link" href="{{ route('admin.dashboard') }}">
                     <i class="fas fa-fw fa-tachometer-alt"></i>
                     <span>Dashboard</span></a>
             </li>
@@ -60,19 +67,18 @@
                 Admin
             </div>
 
-            <!-- Nav Item - Pages Collapse Menu -->
             <li class="nav-item">
-                <a class="nav-link collapsed" href="{{ route('manageUser') }}">
-                    <i class="fas fa-fw fa-cog"></i>
+                <a class="nav-link collapsed" href="{{ route('manageRole') }}">
+                    <i class="fas fa-fw fa-wrench"></i>
                     <span>Manage User</span>
                 </a>
             </li>
 
-            <!-- Nav Item - Utilities Collapse Menu -->
+            <!-- Nav Item - Pages Collapse Menu -->
             <li class="nav-item">
-                <a class="nav-link collapsed" href="{{ route('manageRole') }}">
-                    <i class="fas fa-fw fa-wrench"></i>
-                    <span>Manage Roles</span>
+                <a class="nav-link collapsed" href="{{ route('manageUser') }}">
+                    <i class="fas fa-fw fa-cog"></i>
+                    <span>Student Information</span>
                 </a>
             </li>
 
@@ -99,7 +105,7 @@
 
             <!-- Nav Item - Pages Collapse Menu -->
             <li class="nav-item">
-                <a class="nav-link collapsed" href="{{ route('event')}}">
+                <a class="nav-link collapsed" href="{{ route('event') }}">
                     <i class="fas fa-fw fa-calendar-plus"></i>
                     <span>Event</span>
                 </a>
@@ -107,7 +113,7 @@
 
             <!-- Nav Item - Tables -->
             <li class="nav-item">
-                <a class="nav-link" href="{{ route('fines')}}">
+                <a class="nav-link" href="{{ route('fines') }}">
                     <i class="fas fa-fw fa-table"></i>
                     <span>Fines</span></a>
             </li>
@@ -143,7 +149,7 @@
                         <div class="input-group">
                             {{-- Incase if search bar --}}
                             <div class="input-group-append">
-                                
+
                             </div>
                         </div>
                     </form>
@@ -167,24 +173,21 @@
                                             aria-describedby="basic-addon2">
                                         <div class="input-group-append">
                                             <button class="btn btn-primary" type="button">
-                                                
+
                                             </button>
                                         </div>
                                     </div>
                                 </form>
                             </div>
                         </li>
-
-
-
-
                         <div class="topbar-divider d-none d-sm-block"></div>
 
                         <!-- Nav Item - User Information -->
                         <li class="nav-item dropdown no-arrow">
                             <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button"
                                 data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                                <span class="mr-2 d-none d-lg-inline text-gray-600 small">{{ Auth::user()->firstName . ' ' .  Auth::user()->lastName }}</span>
+                                <span
+                                    class="mr-2 d-none d-lg-inline text-gray-600 small">{{ Auth::user()->firstName . ' ' . Auth::user()->lastName }}</span>
                                 <i class="fa-solid fa-user"></i>
                             </a>
                             <!-- Dropdown - User Information -->
@@ -215,174 +218,130 @@
 
                 </nav>
                 <!-- End of Topbar -->
-
                 <!-- Begin Page Content -->
+
                 <div class="container-fluid">
                     <div class="d-sm-flex align-items-center justify-content-between mb-4">
                         <h1 class="h3 mb-0 text-gray-800">Dashboard</h1>
                     </div>
-                    <div class="row">
-
-                        <!-- Pie Chart -->
-                        <div class="col-xl-4 col-lg-5">
-                            <div class="card shadow mb-4">
-                                <!-- Card Header - Dropdown -->
-                                <div
-                                    class="card-header py-3 d-flex flex-row align-items-center justify-content-between">
-                                    <h5 class="m-0 font-weight-bold bc-green">Student Enrolled</h5>
-                                    {{-- <div class="dropdown no-arrow">
-                                        <a class="dropdown-toggle" href="#" role="button"
-                                            id="dropdownMenuLink" data-toggle="dropdown" aria-haspopup="true"
-                                            aria-expanded="false">
-                                            <i class="fas fa-ellipsis-v fa-sm fa-fw text-gray-400"></i>
-                                        </a>
-                                        <div class="dropdown-menu dropdown-menu-right shadow animated--fade-in"
-                                            aria-labelledby="dropdownMenuLink">
-                                            <div class="dropdown-header">Dropdown Header:</div>
-                                            <a class="dropdown-item" href="#">Action</a>
-                                            <a class="dropdown-item" href="#">Another action</a>
-                                            <div class="dropdown-divider"></div>
-                                            <a class="dropdown-item" href="#">Something else here</a>
-                                        </div>
-                                    </div> --}}
-                                </div>
-                                <!-- Card Body -->
-                                <div class="card-body">
-                                    <h5 class="m-0 font-weight-bold text-black">Total Student:</h5>
-                                    <h6 class="text-black">{{ $users->count() }}</h6>
-                                </div>
-                                <hr class="sidebar-divider d-none d-md-block">
-                                <div class="card-body">
-                                    <h5 class="m-0 font-weight-bold text-black">School of Nursing:</h5>
-                                    <h6 class="text-black">{{ $users->where('department_name', 3)->count() }}</p>
-                                </div>
-                                <hr class="sidebar-divider d-none d-md-block">
-                                <div class="card-body">
-                                    <h5 class="m-0 font-weight-bold text-black">Allied Health:</h5>
-                                    <h6 class="text-black">{{ $users->where('department_name', 2)->count() }}</h6>
-                                </div>
-                                <hr class="sidebar-divider d-none d-md-block">
-                                <div class="card-body">
-                                    <h5 class="m-0 font-weight-bold text-black">Arts & Sciences and Business Management & Education:</h5>
-                                    <h6 class="text-black">{{ $users->where('department_name', 1)->count() }}</h6>
-                                </div>
+                    <div class="card shadow mb-4">
+                        <div class="card-header py-3">
+                            <h5 class="m-0 font-weight-bold bc-green">Student Enrolled</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <table class="table table-bordered" width="100%" cellspacing="0">
+                                    <thead>
+                                        <tr>
+                                            <th>Total Student</th>
+                                            <th>Allied Health</th>
+                                            <th>Arts & Sciences and Business Management & Education</th>
+                                            <th>Bachelor of Science in Nursing</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>{{ $users->where('role', 'student')->count() }} - Student Enrolled</td>
+                                            <td>{{ $users->where('role', 'student')->where('department_name', 1)->count() }}
+                                                - Student Enrolled</td>
+                                            <td>{{ $users->where('role', 'student')->where('department_name', 2)->count() }}
+                                                - Student Enrolled</td>
+                                            <td>{{ $users->where('role', 'student')->where('department_name', 3)->count() }}
+                                                - Student Enrolled</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
                             </div>
                         </div>
-                        <div class="col-xl-4 col-lg-5">
+                    </div>
+
+                    <div class="row">
+                        <div class="col-lg-6">
                             <div class="card shadow mb-4">
-                                <!-- Card Header - Dropdown -->
-                                <div
-                                    class="card-header py-3 d-flex flex-row align-items-center justify-content-between">
+                                <div class="card-header py-3">
                                     <h5 class="m-0 font-weight-bold bc-green">Upcoming Event</h5>
-
-                                </div>
-                                <!-- Card Body -->
-                                <div class="card-body">
-
-                                    <h5 class="m-0 font-weight-bold text-black">Convocation - Month of May</h5>
-                                    <h6 class="text-black">Date: May 05, 2023 </h6>
-                                    <h6 class="text-black">Time: 10am - 12nn</h6>
                                 </div>
                             </div>
                         </div>
-                        <div class="col-xl-4 col-lg-5">
+                        <div class="col-lg-6">
                             <div class="card shadow mb-4">
-                                <!-- Card Header - Dropdown -->
-                                <div
-                                    class="card-header py-3 d-flex flex-row align-items-center justify-content-between">
+                                <div class="card-header py-3">
                                     <h5 class="m-0 font-weight-bold bc-green">Recent Event</h5>
-
-                                </div>
-                                <!-- Card Body -->
-                                <div class="card-body">
-
-                                    <h5 class="m-0 font-weight-bold text-black">Intramurals 2023:</h5>
-                                    <h6 class="text-black">Date: March 27-31, 2023</h6>
-                                    <h6 class="text-black">Time: 7am-5pm</h6>
                                 </div>
                             </div>
                         </div>
                     </div>
+                </div>
 
-                    <!-- Content Row -->
-                    <div class="row">
 
-                        <!-- Content Column -->
-                        <div class="col-lg-6 mb-4">
-                        </div>
 
-                        <div class="col-lg-6 mb-4">
+                <!-- End of Main Content -->
 
+                <!-- Footer -->
+                <footer class="sticky-footer bg-white">
+                    <div class="container my-auto">
+                        <div class="copyright text-center my-auto">
+                            <span>Copyright &copy; 3rd Year BSIT</span>
                         </div>
                     </div>
-
-                </div>
-                <!-- /.container-fluid -->
+                </footer>
+                <!-- End of Footer -->
 
             </div>
-            <!-- End of Main Content -->
+            <!-- End of Content Wrapper -->
 
-            <!-- Footer -->
-            <footer class="sticky-footer bg-white">
-                <div class="container my-auto">
-                    <div class="copyright text-center my-auto">
-                        <span>Copyright &copy; 3rd Year BSIT</span>
+        </div>
+        <!-- End of Page Wrapper -->
+
+        <!-- Scroll to Top Button-->
+        <a class="scroll-to-top rounded" href="#page-top">
+            <i class="fas fa-angle-up"></i>
+        </a>
+
+        <!-- Logout Modal-->
+        <div class="modal fade" id="logoutModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
+            aria-hidden="true">
+            <div class="modal-dialog" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="exampleModalLabel">Ready to Leave?</h5>
+                        <button class="close" type="button" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">×</span>
+                        </button>
+                    </div>
+                    <div class="modal-body">Select "Logout" below if you are ready to end your current session.</div>
+                    <div class="modal-footer">
+                        <button class="btn btn-secondary" type="button" data-dismiss="modal">Cancel</button>
+                        <form id="logout-form" action="{{ route('logout') }}" method="POST"
+                            style="display: inline;">
+                            @csrf
+                            <button type="submit" class="btn btn-primary">Logout</button>
+                        </form>
                     </div>
                 </div>
-            </footer>
-            <!-- End of Footer -->
-
-        </div>
-        <!-- End of Content Wrapper -->
-
-    </div>
-    <!-- End of Page Wrapper -->
-
-    <!-- Scroll to Top Button-->
-    <a class="scroll-to-top rounded" href="#page-top">
-        <i class="fas fa-angle-up"></i>
-    </a>
-
-    <!-- Logout Modal-->
-    <div class="modal fade" id="logoutModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
-    aria-hidden="true">
-    <div class="modal-dialog" role="document">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title" id="exampleModalLabel">Ready to Leave?</h5>
-                <button class="close" type="button" data-dismiss="modal" aria-label="Close">
-                    <span aria-hidden="true">×</span>
-                </button>
-            </div>
-            <div class="modal-body">Select "Logout" below if you are ready to end your current session.</div>
-            <div class="modal-footer">
-                <button class="btn btn-secondary" type="button" data-dismiss="modal">Cancel</button>
-                <form id="logout-form" action="{{ route('logout') }}" method="POST" style="display: inline;">
-                    @csrf
-                    <button type="submit" class="btn btn-primary">Logout</button>
-                </form>
             </div>
         </div>
-    </div>
-</div>
 
 
-    <!-- Bootstrap core JavaScript-->
-    <script src="{{ asset('vendor/jquery/jquery.min.js') }}"></script>
-    <script src="{{ asset('vendor/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
 
-    <!-- Core plugin JavaScript-->
-    <script src="{{ asset('vendor/jquery-easing/jquery.easing.min.js') }}"></script>
+        <!-- Bootstrap core JavaScript-->
+        <script src="{{ asset('vendor/jquery/jquery.min.js') }}"></script>
+        <script src="{{ asset('vendor/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
 
-    <!-- Custom scripts for all pages-->
-    <script src="{{ asset('js/sb-admin-2.min.js') }}"></script>
+        <!-- Core plugin JavaScript-->
+        <script src="{{ asset('vendor/jquery-easing/jquery.easing.min.js') }}"></script>
 
-    <!-- Page level plugins -->
-    <script src="{{ asset('vendor/chart.js/Chart.min.js') }}"></script>
+        <!-- Custom scripts for all pages-->
+        <script src="{{ asset('js/sb-admin-2.min.js') }}"></script>
 
-    <!-- Page level custom scripts -->
-    <script src="{{ asset('js/demo/chart-area-demo.js') }}"></script>
-    <script src="{{ asset('js/demo/chart-pie-demo.js') }}"></script>
+        <!-- Page level plugins -->
+        <script src="{{ asset('vendor/datatables/jquery.dataTables.min.js') }}"></script>
+        <script src="{{ asset('vendor/datatables/dataTables.bootstrap4.min.js') }}"></script>
+
+
+        <!-- Page level custom scripts -->
+        <script src="{{ asset('js/demo/datatables-demo.js') }}"></script>
+
 
 </body>
 

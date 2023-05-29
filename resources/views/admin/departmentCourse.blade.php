@@ -13,7 +13,7 @@
     </title>
 
     <!-- Custom fonts for this template-->
-    <link href="{{ asset('vendor/fontawesome-free/css/all.min.css') }}" rel="stylesheet" type="text/css">
+    <link href="vendor/fontawesome-free/css/all.min.css" rel="stylesheet" type="text/css">
     <link
         href="https://fonts.googleapis.com/css?family=Nunito:200,200i,300,300i,400,400i,600,600i,700,700i,800,800i,900,900i"
         rel="stylesheet">
@@ -21,7 +21,11 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
     <!-- Custom styles for this template-->
-    <link href="css/styles2.css" rel="stylesheet">
+    <link href="{{ asset('css/styles2.css') }}" rel="stylesheet">
+
+
+    {{-- Boostrap Icons --}}
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.5.0/font/bootstrap-icons.css" rel="stylesheet">
 
     <!-- Custom styles for this page -->
     <link href="{{ asset('vendor/datatables/dataTables.bootstrap4.min.css') }}" rel="stylesheet">
@@ -50,7 +54,7 @@
 
             <!-- Nav Item - Dashboard -->
             <li class="nav-item active">
-                <a class="nav-link" href="{{ route('home') }}">
+                <a class="nav-link" href="{{ route('admin.dashboard') }}">
                     <i class="fas fa-fw fa-tachometer-alt"></i>
                     <span>Dashboard</span></a>
             </li>
@@ -63,19 +67,18 @@
                 Admin
             </div>
 
-            <!-- Nav Item - Pages Collapse Menu -->
             <li class="nav-item">
-                <a class="nav-link collapsed" href="{{ route('manageUser') }}">
-                    <i class="fas fa-fw fa-cog"></i>
+                <a class="nav-link collapsed" href="{{ route('manageRole') }}">
+                    <i class="fas fa-fw fa-wrench"></i>
                     <span>Manage User</span>
                 </a>
             </li>
 
-            <!-- Nav Item - Utilities Collapse Menu -->
+            <!-- Nav Item - Pages Collapse Menu -->
             <li class="nav-item">
-                <a class="nav-link collapsed" href="{{ route('manageRole') }}">
-                    <i class="fas fa-fw fa-wrench"></i>
-                    <span>Manage Roles</span>
+                <a class="nav-link collapsed" href="{{ route('manageUser') }}">
+                    <i class="fas fa-fw fa-cog"></i>
+                    <span>Student Information</span>
                 </a>
             </li>
 
@@ -177,10 +180,6 @@
                                 </form>
                             </div>
                         </li>
-
-
-
-
                         <div class="topbar-divider d-none d-sm-block"></div>
 
                         <!-- Nav Item - User Information -->
@@ -220,100 +219,87 @@
                 </nav>
                 <!-- End of Topbar -->
 
-                <!-- Begin Page Content -->
+                {{-- Begin Main Content --}}
                 <div class="container-fluid">
-                    <div class="d-sm-flex align-items-center justify-content-between mb-4">
-                        <h1 class="h3 mb-0 text-gray-800 ">Manage Department and Course</h1>
+                    <div class="d-sm-flex alig-items-center justify-content-between mb-4">
+                        <h1 class="h3 mb-0 text-gray-800">Manage Department and Course</h1>
                     </div>
                     <div class="row">
                         <div class="col-lg-6">
-                            <!-- Collapsable Card Example -->
                             <div class="card shadow mb-4">
-                                <!-- Card Header - Accordion -->
-                                <a href="#collapseDepartment" class="d-block card-header py-3" data-toggle="collapse"
-                                    role="button" aria-expanded="true" aria-controls="collapseDepartment">
+                                <div class="card-header py-3">
                                     <h5 class="m-0 font-weight-bold bc-green">Department</h5>
-                                </a>
-                                <!-- Card Content - Collapse -->
-                                <div class="collapse show" id="collapseCardExample">
-                                    <div class="card-body">
-                                        @if (session('success') && session('form') === 'department')
-                                            <div class="alert alert-success">{{ session('success') }}</div>
-                                        @endif
-                                        <form action="{{ route('department.create') }}" method="POST">
-                                            @csrf
-                                            <div class="form-group row">
-                                                <input type="text" class="form-control form-control-user"
-                                                    id="deptName" name="deptName" placeholder="Department Name">
-                                                @error('deptName')
-                                                    <span class="invalid-feedback" role="alert">
-                                                        <strong>{{ $message }}</strong>
-                                                    </span>
-                                                @enderror
-                                            </div>
+                                </div>
+                                <div class="card-body">
+                                    @if (session('success') && session('form') === 'department')
+                                        <div class="alert alert-success">{{ session('success') }}</div>
+                                    @endif
+                                    <form action="{{ route('department.create') }}" method="POST">
+                                        @csrf
+                                        <div class="form-group row">
+                                            <input type="text" class="form-control form-control-user"
+                                                id="deptName" name="deptName" placeholder="Department Name">
+                                            @error('deptName')
+                                                <span class="invalid-feedback" role="alert">
+                                                    <strong>{{ $message }}</strong>
+                                                </span>
+                                            @enderror
+                                        </div>
 
-                                            <button type="submit" name="department"
-                                                class="btn btn-primary btn-user btn-block">{{ __('Submit') }}</button>
+                                        <button type="submit" name="department"
+                                            class="btn btn-primary btn-user btn-block">{{ __('Submit') }}</button>
 
-                                            <a href="#" class="btn btn-cancel btn-user btn-block">
-                                                Cancel
-                                            </a>
-                                        </form>
-                                    </div>
+                                        <a href="#" class="btn btn-cancel btn-user btn-block">
+                                            Cancel
+                                        </a>
+                                    </form>
                                 </div>
                             </div>
                         </div>
 
                         <div class="col-lg-6">
-                            <!-- Collapsable Card Example -->
                             <div class="card shadow mb-4">
-                                <!-- Card Header - Accordion -->
-                                <a href="#collapseCourse" class="d-block card-header py-3" data-toggle="collapse"
-                                    role="button" aria-expanded="true" aria-controls="collapseCourse">
+                                <div class="card-header py-3">
                                     <h5 class="m-0 font-weight-bold bc-green">Course</h5>
-                                </a>
-                                <!-- Card Content - Collapse -->
-                                <div class="collapse show" id="collapseCardExample">
-                                    <div class="card-body">
-                                        @if (session('success') && session('form') === 'course')
-                                            <div class="alert alert-success">{{ session('success') }}</div>
-                                        @endif
-                                        <form method="POST" action="{{ route('addCourse') }}">
-                                            @csrf
+                                </div>
+                                <div class="card-body">
+                                    @if (session('success') && session('form') === 'course')
+                                        <div class="alert alert-success">{{ session('success') }}</div>
+                                    @endif
+                                    <form method="POST" action="{{ route('addCourse') }}">
+                                        @csrf
 
-                                            <div class="form-group">
-                                                <label for="department_id">Department:</label>
-                                                <select class="custom-select" id="department_id" name="department_id"
-                                                    required>
-                                                    <option value=""selected disabled>Select Department</option>
-                                                    @foreach ($departments as $department)
-                                                        <option value="{{ $department->id }}"
-                                                            {{ old('department_id') == $department->id || (isset($course) && $course->department_id == $department->id) ? 'selected' : '' }}>
-                                                            {{ $department->deptName }}
-                                                        </option>
-                                                    @endforeach
-                                                </select>
-                                            </div>
+                                        <div class="form-group">
+                                            <label for="department_id">Department:</label>
+                                            <select class="custom-select" id="department_id" name="department_id"
+                                                required>
+                                                <option value="" selected disabled>Select Department</option>
+                                                @foreach ($departments as $department)
+                                                    <option value="{{ $department->id }}"
+                                                        {{ old('department_id') == $department->id || (isset($course) && $course->department_id == $department->id) ? 'selected' : '' }}>
+                                                        {{ $department->deptName }}
+                                                    </option>
+                                                @endforeach
+                                            </select>
+                                        </div>
 
-                                            <div class="form-group">
-                                                <label for="courseName">Course Name:</label>
-                                                <input type="text" class="form-control" id="courseName"
-                                                    name="courseName" required>
-                                            </div>
+                                        <div class="form-group">
+                                            <label for="courseName">Course Name:</label>
+                                            <input type="text" class="form-control" id="courseName"
+                                                name="courseName" required>
+                                        </div>
 
-                                            <button type="submit"
-                                                class="btn btn-primary btn-user btn-block">{{ __('Submit') }}</button>
+                                        <button type="submit"
+                                            class="btn btn-primary btn-user btn-block">{{ __('Submit') }}</button>
 
-                                            <a href="#" class="btn btn-cancel btn-user btn-block">
-                                                Cancel
-                                            </a>
-                                        </form>
-                                    </div>
+                                        <a href="#" class="btn btn-cancel btn-user btn-block">
+                                            Cancel
+                                        </a>
+                                    </form>
                                 </div>
                             </div>
                         </div>
                     </div>
-
                     {{-- Information for the Department and Course --}}
                     <div class="card shadow mb-4">
                         <div class="card-header py-3">
@@ -349,8 +335,6 @@
                         </div>
                     </div>
                 </div>
-                <!-- End of Page Content -->
-
                 <!-- End of Main Content -->
 
                 <!-- Footer -->
@@ -391,13 +375,12 @@
                         <form id="logout-form" action="{{ route('logout') }}" method="POST"
                             style="display: inline;">
                             @csrf
-                            <button type="submit" class="btn btn-primary">{{ __('Logout') }}</button>
+                            <button type="submit" class="btn btn-primary">Logout</button>
                         </form>
                     </div>
                 </div>
             </div>
         </div>
-
 
 
 
@@ -412,15 +395,12 @@
         <script src="{{ asset('js/sb-admin-2.min.js') }}"></script>
 
         <!-- Page level plugins -->
-        <script src="{{ asset('vendor/chart.js/Chart.min.js') }}"></script>
         <script src="{{ asset('vendor/datatables/jquery.dataTables.min.js') }}"></script>
         <script src="{{ asset('vendor/datatables/dataTables.bootstrap4.min.js') }}"></script>
 
+
         <!-- Page level custom scripts -->
         <script src="{{ asset('js/demo/datatables-demo.js') }}"></script>
-        <script src="{{ asset('js/demo/chart-pie-demo.js') }}"></script>
-        <script src="{{ asset('js/demo/datatables-demo.js') }}"></script>
-
 
 
 </body>

@@ -39,27 +39,20 @@
         <nav class="navbar navbar-expand-lg navbar-light fixed-top py-3" id="mainNav">
             <div class="container px-4 px-lg-5">
                 <a class="navbar-brand" href="/">BrokCheck System</a>
-                <button class="navbar-toggler navbar-toggler-right" type="button" data-bs-toggle="collapse" data-bs-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
+                <button class="navbar-toggler navbar-toggler-right" type="button" data-bs-toggle="collapse" data-bs-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
                 <div class="collapse navbar-collapse" id="navbarResponsive">
                     <ul class="navbar-nav ms-auto my-2 my-lg-0">
                         <li class="nav-item"><a class="nav-link" href="{{ url('/') }}">Home</a></li>
                         <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
                         <li class="nav-item"><a class="nav-link" href="#contact">Contact Us</a></li>
-                    <div class="collapse navbar-collapse" id="navbarResponsive">@if (Route::has('login'))
-                    <ul class="navbar-nav ms-auto">
-                        @auth
-                        <li class="nav-item"><a class="nav-link" a href="{{ url('/') }}">Home</a></li>
-                        @else
-                        <li class="nav-item"><a class="nav-link" a href="{{ route('login') }}">Log In</a></li>
+                        @guest
+                            <li class="nav-item"><a class="nav-link" href="{{ route('login') }}">Log In</a></li>
                             @if (Route::has('register'))
-                                <li class="nav-item"><a class="nav-link" a href="{{ route('register') }}">Register</a></li>
+                                <li class="nav-item"><a class="nav-link" href="{{ route('register') }}">Register</a></li>
                             @endif
-                        @endauth
-                    </ul>
-                    @endif
-                    </div>
-                        
-                        
+                        @endguest
                     </ul>
                 </div>
             </div>

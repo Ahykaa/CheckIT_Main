@@ -19,6 +19,23 @@ return new class extends Migration
             $table->foreignId('department_id')->constrained();
             $table->timestamps();
         });
+
+        // Add data to the courses table
+        DB::table('courses')->insert([
+            ['courseName' => 'Bachelor of Science in Pharmacy', 'department_id' => 1],
+            ['courseName' => 'Bachelor in Medical Laboratory Science', 'department_id' => 1],
+
+            ['courseName' => 'AB Theology', 'department_id' => 2],
+            ['courseName' => 'Bachelor of Science in Pscyhology', 'department_id' => 2],
+            ['courseName' => 'Bachelor of Science in Information Technology', 'department_id' => 2],
+            ['courseName' => 'Bachelor of Secondary Education', 'department_id' => 2],
+            ['courseName' => 'Bachelor of Early Childhood Education', 'department_id' => 2],
+            ['courseName' => 'Bachelor of Science in Business Administration', 'department_id' => 2],
+            ['courseName' => 'Bachelor of Science in Hotel & Restaurant Management', 'department_id' => 2],
+            
+            ['courseName' => ' ', 'department_id' => 3],
+            // Add more data as needed
+        ]);
     }
 
     /**
