@@ -9,7 +9,7 @@
     <meta name="description" content="">
     <meta name="author" content="">
 
-    <title>BrokCheck System</title>
+    <title>CheckIT</title>
     </title>
 
     <!-- Custom fonts for this template-->
@@ -46,7 +46,7 @@
 
                     <i class="fas fa-laugh-wink"></i>
                 </div>
-                <div class="sidebar-brand-text mx-2">BrokCheck System</div>
+                <div class="sidebar-brand-text mx-2">CheckIT</div>
             </a>
 
             <!-- Divider -->
@@ -255,26 +255,75 @@
                         </div>
                     </div>
 
+                    {{-- Events Details --}}
                     <div class="row">
-                        <div class="col-lg-6">
+                        <div class="col-xl-4 col-lg-5">
                             <div class="card shadow mb-4">
                                 <div class="card-header py-3">
                                     <h5 class="m-0 font-weight-bold bc-green">Upcoming Event</h5>
                                 </div>
+                                <!-- Upcoming Event -->
+                                <div class="card-body" id="upcoming-events">
+                                    @if (count($upcomingEvents) > 0)
+                                        @foreach ($upcomingEvents as $event)
+                                            <p>Event Name: {{ $event->eventName }}</p>
+                                            <p>Event Venue: {{ $event->eventVenue }}</p>
+                                            <p>Date: {{ $event->eventDate }}</p>
+                                            <p>Time: {{ \Carbon\Carbon::parse($event->eventTimeStart)->format('h:i A') }} -
+                                                {{ \Carbon\Carbon::parse($event->eventTimeEnd)->format('h:i A') }}</p>
+                                        @endforeach
+                                    @else
+                                        <p>No upcoming events found.</p>
+                                    @endif
+                                </div>
                             </div>
                         </div>
-                        <div class="col-lg-6">
+                    
+                        <div class="col-xl-4 col-lg-5">
+                            <div class="card shadow mb-4">
+                                <div class="card-header py-3">
+                                    <h5 class="m-0 font-weight-bold bc-green">Ongoing Event</h5>
+                                </div>
+                                <!-- Ongoing Event -->
+                                <div class="card-body" id="ongoing-event">
+                                    @if ($ongoingEvent)
+                                        <p>Event Name: {{ $ongoingEvent->eventName }}</p>
+                                        <p>Event Venue: {{ $ongoingEvent->eventVenue }}</p>
+                                        <p>Date: {{ $ongoingEvent->eventDate }}</p>
+                                        <p>Time: {{ \Carbon\Carbon::parse($ongoingEvent->eventTimeStart)->format('h:i A') }} -
+                                            {{ \Carbon\Carbon::parse($ongoingEvent->eventTimeEnd)->format('h:i A') }}</p>
+                                    @else
+                                        <p>No ongoing events.</p>
+                                    @endif
+                                </div>
+                            </div>
+                        </div>
+                    
+                        <div class="col-xl-4 col-lg-5">
                             <div class="card shadow mb-4">
                                 <div class="card-header py-3">
                                     <h5 class="m-0 font-weight-bold bc-green">Recent Event</h5>
                                 </div>
+                                <!-- Recent Event -->
+                                <div class="card-body" id="recent-event">
+                                    @if (!empty($recentEvents))
+                                        @foreach ($recentEvents as $event)
+                                            <p>Event Name: {{ $event->eventName }}</p>
+                                            <p>Event Venue: {{ $event->eventVenue }}</p>
+                                            <p>Date: {{ $event->eventDate }}</p>
+                                            <p>Time: {{ \Carbon\Carbon::parse($event->eventTimeStart)->format('h:i A') }} -
+                                                {{ \Carbon\Carbon::parse($event->eventTimeEnd)->format('h:i A') }}</p>
+                                        @endforeach
+                                    @else
+                                        <p>No recent event found.</p>
+                                    @endif
+                                </div>
                             </div>
                         </div>
                     </div>
+                    
+
                 </div>
-
-
-
                 <!-- End of Main Content -->
 
                 <!-- Footer -->
@@ -322,6 +371,45 @@
             </div>
         </div>
 
+
+        <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+        <script>
+            // Function to fetch the latest event data
+            function fetchEvents() {
+                $.ajax({
+                    url: '{{ route('admin.events') }}',
+                    method: 'GET',
+                    success: function(response) {
+                        // Update the upcoming events container with the latest data
+                        $('#upcoming-events').html(response.upcomingEvents);
+
+                        // Update the ongoing event container with the latest data
+                        $('#ongoing-event').html(response.ongoingEvent);
+
+                        // Check if the recent events have changed
+                        if (response.recentEvents.length > 0) {
+                            var newestEvent = response.recentEvents[0]; // Assuming the newest event is at index 0
+
+                            // Get the current date and time
+                            var currentDateTime = new Date();
+
+                            // Convert the event date and time to JavaScript Date objects
+                            var eventDateTime = new Date(newestEvent.eventDate + ' ' + newestEvent.eventTimeEnd);
+
+                            // Compare the event's date and time with the current date and time
+                            if (eventDateTime >= currentDateTime) {
+                                // If the event's date and time are equal to or greater than the current date and time,
+                                // update the recent event container with the latest data
+                                $('#recent-event').html(response.recentEvents);
+                            }
+                        }
+                    },
+                    error: function() {
+                        console.log('Error fetching event data.');
+                    }
+                });
+            }
+        </script>
 
 
         <!-- Bootstrap core JavaScript-->

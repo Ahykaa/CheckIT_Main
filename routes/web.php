@@ -15,6 +15,7 @@ use App\Http\Controllers\FineController;
 use App\Http\Controllers\StudentController;
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\Auth\RegisterController;
+use App\Http\Controllers\StudentAttendanceController;
 
 
 
@@ -63,19 +64,26 @@ Route::get('totalFines', [FineController::class, 'totalFines'])->name('totalFine
 
 Route::get('attendance/{eventId}', [AttendanceController::class, 'attendance'])->name('attendance');
 
-Route::get('timeIn/{eventId}', [AttendanceController::class, 'insertIn'])->name('timeIn');
-Route::get('timeOut/{eventId}', [AttendanceController::class, 'insertOut'])->name('timeOut');
+// Route::get('timeIn/{eventId}', [AttendanceController::class, 'insertIn'])->name('timeIn');
+// Route::get('timeOut/{eventId}', [AttendanceController::class, 'insertOut'])->name('timeOut');
 
 Route::group(['middleware' => ['auth']], function() {
     Route::resource('roles', RoleController::class);
     Route::resource('users', UserController::class);
 });
 
-Route::get('studentEvent', [StudentController::class, 'eventIndex'])->name('studentEvent');
-Route::get('studentFines', [StudentController::class, 'finesIndex'])->name('studentFines');
 
-
+Route::get('admin.events', [AdminController::class, 'fetchEvents'])->name('admin.events');
 Route::get('admin.dashboard', [AdminController::class, 'index'])->name('admin.dashboard');
 Route::get('student.dashboard', [StudentController::class, 'index'])->name('student.dashboard');
 
 Route::post('getmanageRole', [ManageRoleController::class, 'update'])->name('getmanageRole');
+
+// Student View
+Route::get('student.fines', [StudentAttendanceController::class, 'index'])->name('student.fines');
+
+Route::get('timeIn/{eventId}', [StudentAttendanceController::class, 'insertIn'])->name('timeIn');
+Route::get('timeOut/{eventId}', [StudentAttendanceController::class, 'insertOut'])->name('timeOut');
+
+
+

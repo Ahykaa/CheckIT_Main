@@ -9,7 +9,7 @@
     <meta name="description" content="">
     <meta name="author" content="">
 
-    <title>BrokCheck System</title>
+    <title>CheckIT</title>
     </title>
 
     <!-- Custom fonts for this template-->
@@ -21,7 +21,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
     <!-- Custom styles for this template-->
-    <link href="css/styles2.css" rel="stylesheet">
+    <link href="{{ asset('css/styles2.css') }}" rel="stylesheet">
 
 </head>
 
@@ -39,7 +39,7 @@
 
                     <i class="fas fa-laugh-wink"></i>
                 </div>
-                <div class="sidebar-brand-text mx-2">BrokCheck System</div>
+                <div class="sidebar-brand-text mx-2">CheckIT</div>
             </a>
 
             <!-- Divider -->
@@ -61,17 +61,10 @@
                 Activity
             </div>
 
-            <!-- Nav Item - Pages Collapse Menu -->
-            <li class="nav-item">
-                <a class="nav-link collapsed" href="{{ route('studentEvent')}}">
-                    <i class="fas fa-fw fa-calendar-plus"></i>
-                    <span>Event</span>
-                </a>
-            </li>
 
             <!-- Nav Item - Tables -->
             <li class="nav-item">
-                <a class="nav-link" href="{{ route('studentFines')}}">
+                <a class="nav-link" href="{{ route('student.fines') }}">
                     <i class="fas fa-fw fa-table"></i>
                     <span>Fines</span></a>
             </li>
@@ -107,7 +100,7 @@
                         <div class="input-group">
                             {{-- Incase if search bar --}}
                             <div class="input-group-append">
-                                
+
                             </div>
                         </div>
                     </form>
@@ -131,7 +124,7 @@
                                             aria-describedby="basic-addon2">
                                         <div class="input-group-append">
                                             <button class="btn btn-primary" type="button">
-                                                
+
                                             </button>
                                         </div>
                                     </div>
@@ -145,23 +138,19 @@
                         <li class="nav-item dropdown no-arrow">
                             <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button"
                                 data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                                <span class="mr-2 d-none d-lg-inline text-gray-600 small">{{ Auth::user()->firstName . ' ' .  Auth::user()->lastName }}</span>
+                                <span
+                                    class="mr-2 d-none d-lg-inline text-gray-600 small">{{ Auth::user()->firstName . ' ' . Auth::user()->lastName }}</span>
                                 <i class="fa-solid fa-user"></i>
                             </a>
                             <!-- Dropdown - User Information -->
                             <div class="dropdown-menu dropdown-menu-right shadow animated--grow-in"
                                 aria-labelledby="userDropdown">
                                 <a class="dropdown-item" href="#">
-                                    <i class="fas fa-user fa-sm fa-fw mr-2 text-gray-400"></i>
-                                    Profile
-                                </a>
-                                <a class="dropdown-item" href="#">
                                     <i class="fas fa-cogs fa-sm fa-fw mr-2 text-gray-400"></i>
                                     Settings
                                 </a>
                                 <div class="dropdown-divider"></div>
-                                <a class="dropdown-item" href="#" data-toggle="modal"
-                                    data-target="#logoutModal">
+                                <a class="dropdown-item" href="#" data-toggle="modal" data-target="#logoutModal">
                                     <i class="fas fa-sign-out-alt fa-sm fa-fw mr-2 text-gray-400"></i>
                                     Logout
                                 </a>
@@ -176,28 +165,134 @@
                 <!-- Begin Page Content -->
                 <div class="container-fluid">
                     <div class="d-sm-flex align-items center justify-content-between mb-4">
-                        <h1 class="h3 mb-0 text-gray-800">Hello, {{ Auth::user()->firstName . ' ' .  Auth::user()->lastName }} </h1>
+                        <h1 class="h3 mb-0 text-gray-800">Hello,
+                            {{ Auth::user()->firstName . ' ' . Auth::user()->lastName }} </h1>                          
                     </div>
 
-                    {{-- Events --}}
+                    @if (session('status'))
+                            <div class="alert alert-success">
+                                {{ session('status') }}
+                            </div>
+                        @endif
+
+                    {{-- Events Details --}}
                     <div class="row">
-                        <div class="col-lg-6">
+                        <div class="col-xl-4 col-lg-5">
                             <div class="card shadow mb-4">
                                 <div class="card-header py-3">
                                     <h5 class="m-0 font-weight-bold bc-green">Upcoming Event</h5>
                                 </div>
+
+                                <!-- Upcoming Event -->
+                                <div class="card-body" id="upcoming-events">
+                                    @if ($upcomingEvents !== null && count($upcomingEvents) > 0)
+                                        @foreach ($upcomingEvents as $event)
+                                            <p>Event Name: {{ $event->eventName }}</p>
+                                            <p>Event Venue: {{ $event->eventVenue }}</p>
+                                            <p>Date: {{ $event->eventDate }}</p>
+                                            <p>Time:
+                                                {{ \Carbon\Carbon::parse($event->eventTimeStart)->format('h:i A') }} -
+                                                {{ \Carbon\Carbon::parse($event->eventTimeEnd)->format('h:i A') }}</p>
+                                        @endforeach
+                                    @else
+                                        <p>No upcoming events found.</p>
+                                    @endif
+                                </div>
+
                             </div>
                         </div>
 
-                        <div class="col-lg-6">
+                        <div class="col-xl-4 col-lg-5">
+                            <div class="card shadow mb-4">
+                                <div class="card-header py-3">
+                                    <h5 class="m-0 font-weight-bold bc-green">Ongoing Event</h5>
+                                </div>
+                                <!-- Ongoing Event -->
+                                <div class="card-body" id="ongoing-event">
+                                    @if ($ongoingEvent)
+                                        <p>Event Name: {{ $ongoingEvent->eventName }}</p>
+                                        <p>Event Venue: {{ $ongoingEvent->eventVenue }}</p>
+                                        <p>Date: {{ $ongoingEvent->eventDate }}</p>
+                                        <p>Time:
+                                            {{ \Carbon\Carbon::parse($ongoingEvent->eventTimeStart)->format('h:i A') }}
+                                            -
+                                            {{ \Carbon\Carbon::parse($ongoingEvent->eventTimeEnd)->format('h:i A') }}
+                                        </p>
+                                    @else
+                                        <p>No ongoing events.</p>
+                                    @endif
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-xl-4 col-lg-5">
                             <div class="card shadow mb-4">
                                 <div class="card-header py-3">
                                     <h5 class="m-0 font-weight-bold bc-green">Recent Event</h5>
                                 </div>
+                                <!-- Recent Event -->
+                                <div class="card-body" id="recent-event">
+                                    @if (!empty($recentEvents))
+                                        @foreach ($recentEvents as $event)
+                                            <p>Event Name: {{ $event->eventName }}</p>
+                                            <p>Event Venue: {{ $event->eventVenue }}</p>
+                                            <p>Date: {{ $event->eventDate }}</p>
+                                            <p>Time:
+                                                {{ \Carbon\Carbon::parse($event->eventTimeStart)->format('h:i A') }} -
+                                                {{ \Carbon\Carbon::parse($event->eventTimeEnd)->format('h:i A') }}</p>
+                                        @endforeach
+                                    @else
+                                        <p>No recent event found.</p>
+                                    @endif
+                                </div>
                             </div>
                         </div>
                     </div>
+
+                    <div class="card shadow mb-4">
+                        <div class="card-header py-4">
+                            <h5 class="m-0 font-weight-bold bc-green">Attendance Information</h5>
+                        </div>
+
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <table class="table table-bordered" id="dataTable" width="100%" cellspacing="0">
+                                    <thead>
+                                        <tr>
+                                            <th>Event Name</th>
+                                            <th>Time In</th>
+                                            <th>Time Out</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @foreach ($users as $user)
+                                            <tr>
+                                                <td>{{ $user->eventName }}</td>
+                                                <td>
+                                                    @if ($user->timeIn !== null)
+                                                        {{ date('h:i A', strtotime($user->timeIn)) }}
+                                                    @else
+                                                        Absent
+                                                    @endif
+                                                </td>
+                                                <td>
+                                                    @if ($user->timeOut !== null)
+                                                        {{ date('h:i A', strtotime($user->timeOut)) }}
+                                                    @else
+                                                        Absent
+                                                    @endif
+                                                </td>
+                                            </tr>
+                                        @endforeach
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        
+                        
+                    </div>
                 </div>
+                
                 <!-- /.container-fluid -->
 
             </div>
@@ -226,26 +321,65 @@
 
     <!-- Logout Modal-->
     <div class="modal fade" id="logoutModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
-    aria-hidden="true">
-    <div class="modal-dialog" role="document">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title" id="exampleModalLabel">Ready to Leave?</h5>
-                <button class="close" type="button" data-dismiss="modal" aria-label="Close">
-                    <span aria-hidden="true">×</span>
-                </button>
-            </div>
-            <div class="modal-body">Select "Logout" below if you are ready to end your current session.</div>
-            <div class="modal-footer">
-                <button class="btn btn-secondary" type="button" data-dismiss="modal">Cancel</button>
-                <form id="logout-form" action="{{ route('logout') }}" method="POST" style="display: inline;">
-                    @csrf
-                    <button type="submit" class="btn btn-primary">Logout</button>
-                </form>
+        aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="exampleModalLabel">Ready to Leave?</h5>
+                    <button class="close" type="button" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">×</span>
+                    </button>
+                </div>
+                <div class="modal-body">Select "Logout" below if you are ready to end your current session.</div>
+                <div class="modal-footer">
+                    <button class="btn btn-secondary" type="button" data-dismiss="modal">Cancel</button>
+                    <form id="logout-form" action="{{ route('logout') }}" method="POST" style="display: inline;">
+                        @csrf
+                        <button type="submit" class="btn btn-primary">Logout</button>
+                    </form>
+                </div>
             </div>
         </div>
     </div>
-</div>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script>
+        // Function to fetch the latest event data
+        function fetchEvents() {
+            $.ajax({
+                url: '{{ route('admin.events') }}',
+                method: 'GET',
+                success: function(response) {
+                    // Update the upcoming events container with the latest data
+                    $('#upcoming-events').html(response.upcomingEvents);
+
+                    // Update the ongoing event container with the latest data
+                    $('#ongoing-event').html(response.ongoingEvent);
+
+                    // Check if the recent events have changed
+                    if (response.recentEvents.length > 0) {
+                        var newestEvent = response.recentEvents[0]; // Assuming the newest event is at index 0
+
+                        // Get the current date and time
+                        var currentDateTime = new Date();
+
+                        // Convert the event date and time to JavaScript Date objects
+                        var eventDateTime = new Date(newestEvent.eventDate + ' ' + newestEvent.eventTimeEnd);
+
+                        // Compare the event's date and time with the current date and time
+                        if (eventDateTime >= currentDateTime) {
+                            // If the event's date and time are equal to or greater than the current date and time,
+                            // update the recent event container with the latest data
+                            $('#recent-event').html(response.recentEvents);
+                        }
+                    }
+                },
+                error: function() {
+                    console.log('Error fetching event data.');
+                }
+            });
+        }
+    </script>
 
 
     <!-- Bootstrap core JavaScript-->
