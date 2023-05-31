@@ -4,51 +4,55 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Attendance;
+use App\Models\Event;
+use App\Models\Fine;
+use Auth;
 use DB;
 
 class FineController extends Controller
 {
     public function index()
     {
-        $events = DB::table('events')->get();
+        $events = Event::all();
 
         $attendeesCounts = [];
-        $totalFines = $this->totalFines(); // Calculate total fines
 
         foreach ($events as $event) {
             $eventId = $event->id;
-            $attendeesCount = DB::table('attendances')
-                ->where('eventId', $eventId)
-                ->count();
+            $attendeesCount = Attendance::where('eventId', $eventId)->count();
             $attendeesCounts[$eventId] = $attendeesCount;
         }
 
-        return view('fines.indexFines', compact('events', 'attendeesCounts', 'totalFines'));
+        // Retrieve fines related to each event
+        $fines = Fine::join('events', 'fines.eventId', '=', 'events.id')
+            ->select('events.*', 'fines.*')
+            ->get();
+
+        return view('fines.indexFines', compact('events', 'attendeesCounts', 'fines'));
     }
 
-    public function totalFines()
+    public function store(Request $request, $eventId)
     {
-        $attendances = Attendance::select('eventId', 'studentId', 'timeIn', 'timeOut')->get();
+        $attendance = Attendance::where('studentId', Auth::user()->idNum)
+            ->where('eventId', $eventId)
+            ->first();
 
-        $totalFines = [];
+        if ($attendance) {
+            $fine = new Fine();
+            $fine->studentId = $attendance->studentId;
+            $fine->eventId = $attendance->eventId;
+            $fine->timeIn = $attendance->timeIn;
+            $fine->timeOut = 0;
+            $fine->totalFine = 0;
+            $fine->fineStatus = 'Absent';
+            $fine->save();
 
-        foreach ($attendances as $attendance) {
-            $eventId = $attendance->eventId;
-            
-            if (!isset($totalFines[$eventId])) {
-                $totalFines[$eventId] = 0;
-            }
-
-            if ($attendance->timeIn === null) {
-                $totalFines[$eventId] += 25; // Add penalty for no timeIn
-            }
-            
-            if ($attendance->timeOut === null) {
-                $totalFines[$eventId] += 25; // Add penalty for no timeOut
-            }
+            // Rest of the code...
+        } else {
+            // Handle the case when the attendance does not exist for the specified student and event
+            // You can throw an exception, redirect back with an error message, or handle it as per your application's requirements.
         }
 
-        return $totalFines;
+        return redirect()->route('student.dashboard');
     }
-
 }

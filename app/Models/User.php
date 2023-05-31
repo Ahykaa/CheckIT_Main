@@ -81,6 +81,10 @@ class User extends Authenticatable
     {
         return $this->belongsToMany(Role::class);
     }
+    public function fines()
+    {
+        return $this->hasMany(Fine::class, 'studentId');
+    }
 }
 
 

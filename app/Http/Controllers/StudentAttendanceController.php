@@ -7,6 +7,7 @@ use Illuminate\Support\Facades\Auth;
 use App\Models\Event;
 use App\Models\Course;
 use App\Models\Attendance;
+use App\Models\Fine;
 use Illuminate\Support\Carbon;
 use DB;
 use DateTime;
@@ -66,6 +67,14 @@ class StudentAttendanceController extends Controller
                         $attendance->eventId = $eventId;
                         $attendance->save();
 
+                        $fine = new Fine();
+                        $fine->studentId = Auth::user()->id;
+                        $fine->eventId = $eventId;
+                        $fine->timeIn = $currentTime->format('H:i');
+                        $fine->totalFine = 0; // Assuming totalFine is calculated later
+                        $fine->fineStatus = 'Absent'; // Assuming fineStatus is updated later
+                        $fine->save();
+
                         $status = 'Time In Successfully.';
                     }
                 }
@@ -78,9 +87,6 @@ class StudentAttendanceController extends Controller
 
     public function insertOut(Request $request, $eventId)
     {
-
-        
-
         $user = Auth::user();
         $ldate = new DateTime('now', new DateTimeZone('Asia/Manila'));
         $status = '';
@@ -103,7 +109,6 @@ class StudentAttendanceController extends Controller
                 $eventTimeStart->setTimezone($timezone);
                 $eventTimeEnd->setTimezone($timezone);
 
-
                 if ($currentTime >= $eventTimeStart && $currentTime <= $eventTimeEnd) {
                     $attendance = Attendance::where('studentId', $user->idNum)
                         ->where('eventId', $eventId)
@@ -114,6 +119,18 @@ class StudentAttendanceController extends Controller
                         if ($attendance->timeOut === null) {
                             $attendance->timeOut = $ldate->format('Y-m-d H:i:s');
                             $attendance->save();
+
+                            // Update the associated fine record
+                            $fine = Fine::where('studentId', $user->id)
+                                ->where('eventId', $eventId)
+                                ->first();
+
+                            if ($fine) {
+                                $fine->timeOut = $ldate->format('H:i');
+                                // Update the totalFine and fineStatus here if applicable
+                                $fine->save();
+                            }
+
                             $status = 'Successfully Signed Out';
                         } else {
                             $status = 'Already Signed Out';
@@ -134,4 +151,6 @@ class StudentAttendanceController extends Controller
 
         return redirect()->route('student.dashboard')->with('status', $status);
     }
+
+
 }

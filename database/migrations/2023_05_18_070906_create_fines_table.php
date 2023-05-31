@@ -17,8 +17,8 @@ return new class extends Migration
             $table->id();
             $table->foreignId('studentId')->constrained('users');
             $table->foreignId('eventId')->constrained('events');
-            $table->integer('timeIn');
-            $table->integer('timeOut');
+            $table->time('timeIn');
+            $table->time('timeOut')->nullable();
             $table->integer('totalFine');
             $table->string('fineStatus');
             $table->timestamps();

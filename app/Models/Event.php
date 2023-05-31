@@ -12,4 +12,9 @@ class Event extends Model
     {
         return $this->hasMany(Attendance::class, 'eventId');
     }
+
+    public function fines()
+    {
+        return $this->hasMany(Fine::class, 'eventId');
+    }
 }
