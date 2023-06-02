@@ -13,46 +13,53 @@ class FineController extends Controller
 {
     public function index()
     {
-        $events = Event::all();
-
-        $attendeesCounts = [];
-
-        foreach ($events as $event) {
-            $eventId = $event->id;
-            $attendeesCount = Attendance::where('eventId', $eventId)->count();
-            $attendeesCounts[$eventId] = $attendeesCount;
-        }
-
-        // Retrieve fines related to each event
-        $fines = Fine::join('events', 'fines.eventId', '=', 'events.id')
-            ->select('events.*', 'fines.*')
+        $fines = DB::table('fines')
+            ->join('users', 'fines.studentId', '=', 'users.id')
+            ->join('events', 'fines.eventId', '=', 'events.id')
+            ->select('users.firstName', 'users.lastName', 'events.eventName', 'fines.fineStatus')
             ->get();
 
-        return view('fines.indexFines', compact('events', 'attendeesCounts', 'fines'));
+        return view('fines.indexFines', compact('fines'));
     }
-
-    public function store(Request $request, $eventId)
+    public function store()
     {
-        $attendance = Attendance::where('studentId', Auth::user()->idNum)
-            ->where('eventId', $eventId)
-            ->first();
+        $events = Event::all();
+        foreach ($events as $event) {
+            $currentTime = now();
+            $eventTimeEnd = $event->eventDateTimeEnd();
 
-        if ($attendance) {
-            $fine = new Fine();
-            $fine->studentId = $attendance->studentId;
-            $fine->eventId = $attendance->eventId;
-            $fine->timeIn = $attendance->timeIn;
-            $fine->timeOut = 0;
-            $fine->totalFine = 0;
-            $fine->fineStatus = 'Absent';
-            $fine->save();
+            if ($currentTime > $eventTimeEnd) {
+                $attendances = Attendance::where('eventId', $event->id)->get();
 
-            // Rest of the code...
-        } else {
-            // Handle the case when the attendance does not exist for the specified student and event
-            // You can throw an exception, redirect back with an error message, or handle it as per your application's requirements.
+                foreach ($attendances as $attendance) {
+                    $fine = Fine::where('studentId', $attendance->studentId)
+                        ->where('eventId', $attendance->eventId)
+                        ->first();
+
+                    if (!$fine) {
+                        $fine = new Fine();
+                        $fine->studentId = $attendance->studentId;
+                        $fine->eventId = $attendance->eventId;
+                        $fine->timeIn = $attendance->timeIn;
+                        $fine->timeOut = $attendance->timeOut;
+                        $fine->totalFine = 0; // Assuming totalFine is calculated later
+                    }
+
+                    if (!$attendance->timeOut) {
+                        $attendance->timeOut = $eventTimeEnd;
+                        $fine->timeOut = $eventTimeEnd;
+                        $fine->totalFine = 50;
+                        // $fine->totalFine = calculateFine($attendance, $event); // Implement your own fine calculation logic
+                    }
+
+                    $fine->fineStatus = 'Absent';
+                    $fine->save();
+                    $attendance->save();
+                }
+            }
         }
 
-        return redirect()->route('student.dashboard');
+        return redirect()->route('fines.indexFines');
     }
+
 }

@@ -35,11 +35,13 @@
 
             <!-- Sidebar - Brand -->
             <a class="sidebar-brand d-flex align-items-center justify-content-center" href="index.html">
-                <div class="sidebar-brand-icon rotate-n-15">
+                <div class="sidebar-brand-icon ">
 
-                    <i class="fas fa-laugh-wink"></i>
+                    {{-- <i class="fas fa-laugh-wink"></i> --}}
+                    <img src="{{asset('assets/img/CheckIT.png')}}" alt="Logo" class="logo">
                 </div>
                 <div class="sidebar-brand-text mx-2">CheckIT</div>
+                
             </a>
 
             <!-- Divider -->

@@ -4,7 +4,7 @@
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
 
-        <title>BrokCheck System</title>
+        <title>CheckIT</title>
         <!-- Favicon-->
         <link rel="icon" type="image/x-icon" href="assets/favicon.ico" />
         <!-- Bootstrap Icons-->
@@ -38,7 +38,7 @@
     <body class="antialiased">
         <nav class="navbar navbar-expand-lg navbar-light fixed-top py-3" id="mainNav">
             <div class="container px-4 px-lg-5">
-                <a class="navbar-brand" href="/">BrokCheck System</a>
+                <a class="navbar-brand" href="/">CheckIT</a>
                 <button class="navbar-toggler navbar-toggler-right" type="button" data-bs-toggle="collapse" data-bs-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation">
                     <span class="navbar-toggler-icon"></span>
                 </button>
@@ -62,7 +62,7 @@
             <div class="container px-4 px-lg-5 h-100">
                 <div class="row gx-4 gx-lg-5 h-100 align-items-center justify-content-center text-center">
                     <div class="col-lg-8 align-self-end">
-                        <h1 class="text-white font-weight-bold">BROKCHECK SYSTEM</h1>
+                        <h1 class="text-white font-weight-bold">CheckIT</h1>
                     </div>
                     <div class="col-lg-8 align-self-baseline">
                         <p class="text-white-75 mb-5">Attendance and Fines Management System for Brokenshire College Supreme Student Council (BCSSC)</p>
@@ -76,9 +76,9 @@
             <div class="container px-4 px-lg-5">
                 <div class="row gx-4 gx-lg-5 justify-content-center">
                     <div class="col-lg-8 text-center">
-                        <h2 class="text-white mt-0">About BrokCheck System!</h2>
+                        <h2 class="text-white mt-0">About CheckIT System!</h2>
                         <hr class="divider divider-light" />
-                        <p class="text-white mb-4">Introducing BrokCheck System, a fines management system designed to process of managing and tracking fines for the Brokenshire College Supreme Student Council. BrokeCheck System controls advanced technology and intelligent automation to simplify and enhance fine management of the BCSSC. With its user-friendly interface and features, BrokCheck System enable the user to efficiently handle fine issuance, payment tracking, and reporting. The system automates the generation of fine notices and offers real-time tracking and analytics for effective monitoring and compliance. With BrokCheck, the BSCSS can minimize errors, improve transparency, and ensure timely fine collection, ultimately enhancing operational efficiency and financial compliance. Say goodbye to the complexities of fines management with BrokCheck, your reliable solution for effortless fine tracking.</p>
+                        <p class="text-white mb-4">Introducing CheckIT, a fines management system designed to process of managing and tracking fines for the Brokenshire College Supreme Student Council. CheckIT controls advanced technology and intelligent automation to simplify and enhance fine management of the BCSSC. With its user-friendly interface and features, CheckIT enable the user to efficiently handle fine issuance, payment tracking, and reporting. The system automates the generation of fine notices and offers real-time tracking and analytics for effective monitoring and compliance. With CheckIT, the BSCSS can minimize errors, improve transparency, and ensure timely fine collection, ultimately enhancing operational efficiency and financial compliance. Say goodbye to the complexities of fines management with CheckIT, your reliable solution for effortless fine tracking.</p>
                     </div>
                 </div>
             </div>

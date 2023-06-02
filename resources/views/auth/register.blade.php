@@ -9,7 +9,7 @@
     <meta name="description" content="">
     <meta name="author" content="">
 
-    <title>BrokCheck System</title>
+    <title>CheckIT</title>
 
     <!-- Custom fonts for this template-->
     <link href="vendor/fontawesome-free/css/all.min.css" rel="stylesheet" type="text/css">
@@ -43,14 +43,20 @@
                             <div class="text-center">
                                 <h1 class="h4 text-gray-900 mb-4">Create an Account!</h1>
                             </div>
+                            @if (session('success') && session('form') === 'register')
+                                <div class="alert alert-success">{{ session('success') }}</div>
+                            @endif
                             <form class="user" method="POST" action="{{ route('register') }}">
                                 @csrf
+
+
+
                                 <small>
                                     Complete the mandatory fields indicated by an asterisk (*)</small>
                                 <div class="form-group row">
-                                    
+
                                     <div class="col-sm-6 mb-3 mb-sm-0">
-                                        
+
                                         <input type="text"
                                             class="form-control form-control-register @error('name') is-invalid @enderror"
                                             name="firstName" value="{{ old('firstName') }}" required id="firstName"
@@ -130,11 +136,12 @@
                                 </div>
 
                                 <div class="form-group">
+                                    <small>Active Email Address.</small>
                                     <input id="email" type="email"
                                         class="form-control form-control-register @error('email') is-invalid @enderror"
                                         name="email" value="{{ old('email') }}" required autocomplete="email"
                                         placeholder="Email Address*">
-                                        <small>Active Email Address.</small>
+
 
                                     @error('email')
                                         <span class="invalid-feedback" role="alert">
@@ -144,25 +151,28 @@
                                 </div>
 
                                 <div class="form-group row">
+                                    <small>Password must be at least 8 characters long and contain an uppercase letter
+                                        or
+                                        special character.</small>
                                     <div class="col-sm-6 mb-3 mb-sm-0">
                                         <input id="password" type="password"
                                             class="form-control form-control-register @error('password') is-invalid @enderror"
                                             name="password" required autocomplete="new-password"
-                                            placeholder="Password*" >                                           
+                                            placeholder="Password*">
                                         @error('password')
                                             <span class="invalid-feedback" role="alert">
                                                 <strong>{{ $message }}</strong>
                                             </span>
                                         @enderror
                                     </div>
-                                    
+
                                     <div class="col-sm-6 mb-3 mb-sm-0">
                                         <input id="password-confirm" type="password"
                                             class="form-control form-control-register" name="password_confirmation"
                                             required autocomplete="new-password" placeholder="Confirm Password*">
                                     </div>
                                 </div>
-                                <small>Password must be at least 8 characters long and contain an uppercase letter or special character.</small>
+
 
                                 <div class="form-group row">
                                     <div class="col-sm-3 mb- mb-sm-0">
@@ -218,8 +228,10 @@
                                     </div>
 
                                 </div>
+
                                 <button type="submit" class="btn btn-primary btn-user btn-block">
                                     {{ __('Register') }}
+
                                 </button>
 
 
@@ -230,6 +242,7 @@
                             </div>
                             <div class="text-center">
                                 <a class="small" href={{ __('login') }}>Already have an account? Login!</a>
+
                             </div>
                         </div>
                     </div>

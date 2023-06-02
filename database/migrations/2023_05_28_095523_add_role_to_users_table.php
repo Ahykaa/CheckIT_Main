@@ -15,6 +15,7 @@ return new class extends Migration {
     {
         Schema::table('users', function (Blueprint $table) {
             $table->string('role')->default('student');
+            $table->string('position')->nullable();
         });
 
         $user = new User();
@@ -28,6 +29,7 @@ return new class extends Migration {
         $user->department_name = ' ';
         $user->course_name = ' ';
         $user->role = 'admin';
+        $user->position = 'adviser';
         $user->save();
     }
 
@@ -39,7 +41,7 @@ return new class extends Migration {
     public function down()
     {
         Schema::table('users', function (Blueprint $table) {
-            //
+            $table->dropColumn(['role', 'position']);
         });
     }
 };

@@ -72,7 +72,7 @@ class StudentAttendanceController extends Controller
                         $fine->eventId = $eventId;
                         $fine->timeIn = $currentTime->format('H:i');
                         $fine->totalFine = 0; // Assuming totalFine is calculated later
-                        $fine->fineStatus = 'Absent'; // Assuming fineStatus is updated later
+                        $fine->fineStatus = 0; // Assuming fineStatus is updated later
                         $fine->save();
 
                         $status = 'Time In Successfully.';
@@ -127,7 +127,8 @@ class StudentAttendanceController extends Controller
 
                             if ($fine) {
                                 $fine->timeOut = $ldate->format('H:i');
-                                // Update the totalFine and fineStatus here if applicable
+                                $fine->totalFine = 0; // Assuming totalFine is calculated later
+                                $fine->fineStatus = 'Present'; // Assuming fineStatus is updated later
                                 $fine->save();
                             }
 

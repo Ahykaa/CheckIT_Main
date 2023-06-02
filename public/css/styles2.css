@@ -1802,17 +1802,25 @@ pre code {
     margin-top: 10px;
 
 }
-
+a {
+    margin-right: 10px; /* Adjust the value as needed */
+}
 .table {
     width: 100%;
     margin-bottom: 1rem;
     color: #858796
 }
-
+.table-width td,
+.table-width th {
+    width: 10%;
+    padding: .55rem;
+    vertical-align: top;
+    border-top: 1px solid #e3e6f0
+}
 .table td,
 .table th {
-    width: 15%;
-    padding: .75rem;
+    /* width: 10%; */
+    padding: .55rem;
     vertical-align: top;
     border-top: 1px solid #e3e6f0
 }
@@ -1823,12 +1831,12 @@ pre code {
 }
 
 .table tbody+tbody {
-    border-top: 2px solid #e3e6f0
+    border-top: 1px solid #e3e6f0
 }
 
 .table-sm td,
 .table-sm th {
-    padding: .3rem
+    padding: .2rem
 }
 
 .table-bordered {
@@ -11728,11 +11736,13 @@ a:focus {
     font-weight: 800;
     padding: 1.5rem 1rem;
     text-align: center;
-    text-transform: uppercase;
     letter-spacing: .05rem;
     z-index: 1
 }
-
+.logo{
+    width: 50px; /* Adjust the width and height to the desired size */
+    height: 50px;
+}
 .sidebar .sidebar-brand .sidebar-brand-icon i {
     font-size: 2rem
 }
@@ -12069,12 +12079,13 @@ a:focus {
     display: inline-flex;
     align-items: stretch;
     justify-content: center
+    
 }
 
 .btn-icon-split .icon {
     background: rgba(0, 0, 0, .15);
     display: inline-block;
-    padding: .200rem .30rem
+    padding: .100rem .30rem
 }
 
 .btn-icon-split .text {

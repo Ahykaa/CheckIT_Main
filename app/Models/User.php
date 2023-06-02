@@ -37,6 +37,7 @@ class User extends Authenticatable
         'department_name',
         'course_name',
         'role',
+        'position',
     ];
 
     /**

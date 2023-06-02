@@ -42,11 +42,13 @@
 
             <!-- Sidebar - Brand -->
             <a class="sidebar-brand d-flex align-items-center justify-content-center" href="index.html">
-                <div class="sidebar-brand-icon rotate-n-15">
+                <div class="sidebar-brand-icon ">
 
-                    <i class="fas fa-laugh-wink"></i>
+                    {{-- <i class="fas fa-laugh-wink"></i> --}}
+                    <img src="{{ asset('assets/img/CheckIT.png') }}" alt="Logo" class="logo">
                 </div>
                 <div class="sidebar-brand-text mx-2">CheckIT</div>
+
             </a>
 
             <!-- Divider -->
@@ -62,52 +64,15 @@
             <!-- Divider -->
             <hr class="sidebar-divider">
 
-            <!-- Heading -->
+            {{-- <!-- Heading -->
             <div class="sidebar-heading">
                 Admin
-            </div>
-
-            <li class="nav-item">
-                <a class="nav-link collapsed" href="{{ route('manageRole') }}">
-                    <i class="fas fa-fw fa-wrench"></i>
-                    <span>Manage User</span>
-                </a>
-            </li>
-
+            </div> --}}
             <!-- Nav Item - Pages Collapse Menu -->
             <li class="nav-item">
                 <a class="nav-link collapsed" href="{{ route('manageUser') }}">
                     <i class="fas fa-fw fa-cog"></i>
-                    <span>Student Information</span>
-                </a>
-            </li>
-
-            <li class="nav-item">
-                <a class="nav-link collapsed" href="{{ route('departmentCourse') }}">
-                    <i class="fas fa-fw fa-wrench"></i>
-                    <span>Department & Course</span>
-                </a>
-            </li>
-            <li class="nav-item">
-                <a class="nav-link collapsed" href="{{ route('activityLog') }}">
-                    <i class="fas fa-fw fa-history"></i>
-                    <span>Activity Log</span>
-                </a>
-            </li>
-
-            <!-- Divider -->
-            <hr class="sidebar-divider">
-
-            <!-- Heading -->
-            <div class="sidebar-heading">
-                Activity
-            </div>
-
-            <!-- Nav Item - Pages Collapse Menu -->
-            <li class="nav-item">
-                <a class="nav-link collapsed" href="{{ route('event') }}">
-                    <i class="fas fa-fw fa-calendar-plus"></i>
-                    <span>Event</span>
+                    <span>Student</span>
                 </a>
             </li>
 
@@ -116,6 +81,36 @@
                 <a class="nav-link" href="{{ route('fines') }}">
                     <i class="fas fa-fw fa-table"></i>
                     <span>Fines</span></a>
+            </li>
+
+            <li class="nav-item">
+                <a class="nav-link collapsed" href="{{ route('event') }}">
+                    <i class="fas fa-fw fa-calendar-plus"></i>
+                    <span>Event</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link collapsed" href="{{ route('manageRole') }}">
+                    <i class="fas fa-fw fa-wrench"></i>
+                    <span>Manage User</span>
+                </a>
+            </li>
+
+
+
+            <li class="nav-item">
+                <a class="nav-link collapsed" href="{{ route('departmentCourse') }}">
+                    <i class="fas fa-fw fa-wrench"></i>
+                    <span>Department & Course</span>
+                </a>
+            </li>
+
+            
+            <li class="nav-item">
+                <a class="nav-link collapsed" href="{{ route('activityLog') }}">
+                    <i class="fas fa-fw fa-history"></i>
+                    <span>Activity Log</span>
+                </a>
             </li>
 
             <!-- Divider -->
@@ -193,18 +188,12 @@
                             <!-- Dropdown - User Information -->
                             <div class="dropdown-menu dropdown-menu-right shadow animated--grow-in"
                                 aria-labelledby="userDropdown">
-                                <a class="dropdown-item" href="#">
-                                    <i class="fas fa-user fa-sm fa-fw mr-2 text-gray-400"></i>
-                                    Profile
-                                </a>
+
                                 <a class="dropdown-item" href="#">
                                     <i class="fas fa-cogs fa-sm fa-fw mr-2 text-gray-400"></i>
                                     Settings
                                 </a>
-                                <a class="dropdown-item" href="#">
-                                    <i class="fas fa-list fa-sm fa-fw mr-2 text-gray-400"></i>
-                                    Activity Log
-                                </a>
+
                                 <div class="dropdown-divider"></div>
                                 <a class="dropdown-item" href="#" data-toggle="modal"
                                     data-target="#logoutModal">
@@ -230,7 +219,7 @@
                         </div>
                         <div class="card-body">
                             <div class="table-responsive">
-                                <table class="table table-bordered" width="100%" cellspacing="0">
+                                <table class="table-width table-bordered" width="100%" cellspacing="0">
                                     <thead>
                                         <tr>
                                             <th>Total Student</th>
@@ -269,7 +258,8 @@
                                             <p>Event Name: {{ $event->eventName }}</p>
                                             <p>Event Venue: {{ $event->eventVenue }}</p>
                                             <p>Date: {{ $event->eventDate }}</p>
-                                            <p>Time: {{ \Carbon\Carbon::parse($event->eventTimeStart)->format('h:i A') }} -
+                                            <p>Time:
+                                                {{ \Carbon\Carbon::parse($event->eventTimeStart)->format('h:i A') }} -
                                                 {{ \Carbon\Carbon::parse($event->eventTimeEnd)->format('h:i A') }}</p>
                                         @endforeach
                                     @else
@@ -278,7 +268,7 @@
                                 </div>
                             </div>
                         </div>
-                    
+
                         <div class="col-xl-4 col-lg-5">
                             <div class="card shadow mb-4">
                                 <div class="card-header py-3">
@@ -290,15 +280,18 @@
                                         <p>Event Name: {{ $ongoingEvent->eventName }}</p>
                                         <p>Event Venue: {{ $ongoingEvent->eventVenue }}</p>
                                         <p>Date: {{ $ongoingEvent->eventDate }}</p>
-                                        <p>Time: {{ \Carbon\Carbon::parse($ongoingEvent->eventTimeStart)->format('h:i A') }} -
-                                            {{ \Carbon\Carbon::parse($ongoingEvent->eventTimeEnd)->format('h:i A') }}</p>
+                                        <p>Time:
+                                            {{ \Carbon\Carbon::parse($ongoingEvent->eventTimeStart)->format('h:i A') }}
+                                            -
+                                            {{ \Carbon\Carbon::parse($ongoingEvent->eventTimeEnd)->format('h:i A') }}
+                                        </p>
                                     @else
                                         <p>No ongoing events.</p>
                                     @endif
                                 </div>
                             </div>
                         </div>
-                    
+
                         <div class="col-xl-4 col-lg-5">
                             <div class="card shadow mb-4">
                                 <div class="card-header py-3">
@@ -311,7 +304,8 @@
                                             <p>Event Name: {{ $event->eventName }}</p>
                                             <p>Event Venue: {{ $event->eventVenue }}</p>
                                             <p>Date: {{ $event->eventDate }}</p>
-                                            <p>Time: {{ \Carbon\Carbon::parse($event->eventTimeStart)->format('h:i A') }} -
+                                            <p>Time:
+                                                {{ \Carbon\Carbon::parse($event->eventTimeStart)->format('h:i A') }} -
                                                 {{ \Carbon\Carbon::parse($event->eventTimeEnd)->format('h:i A') }}</p>
                                         @endforeach
                                     @else
@@ -321,7 +315,7 @@
                             </div>
                         </div>
                     </div>
-                    
+
 
                 </div>
                 <!-- End of Main Content -->

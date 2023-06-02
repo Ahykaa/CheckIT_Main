@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
 use App\Providers\RouteServiceProvider;
+use Illuminate\Support\Facades\Session;
 use App\Models\User;
 use Illuminate\Foundation\Auth\RegistersUsers;
 use Illuminate\Support\Facades\Hash;
@@ -81,7 +82,7 @@ class RegisterController extends Controller
             'course_name' => $request->input('course_name'),
         ]);
 
-    
+        $user->success= "Registration successful! You can now log in.";
         return $user;
     }
     
