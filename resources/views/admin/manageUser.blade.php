@@ -30,6 +30,9 @@
     <!-- Custom styles for this page -->
     <link href="{{ asset('vendor/datatables/dataTables.bootstrap4.min.css') }}" rel="stylesheet">
 
+    {{-- print --}}
+
+
 </head>
 
 <body id="page-top">
@@ -212,11 +215,15 @@
                 <div class="container-fluid">
                     <div class="d-sm-flex align-items-center justify-content-between mb-4">
                         <h1 class="h3 mb-0 text-gray-800">Student Information</h1>
+                        <button id="printButton" class="btn btn-primary">
+                            <i class="bi bi-printer"></i> Print
+                        </button>
                     </div>
                     {{-- List of Student --}}
-                    <div class="card shadow mb-4">
+                    <div class="card shadow mb-4" id="printContent">
                         <div class="card-header py-3">
                             <h5 class="m-0 font-weight-bold bc-green">Student List</h5>
+
                         </div>
                         <div class="card-body">
                             <div class="table-responsive">
@@ -240,7 +247,7 @@
                                                     <td>{{ $user->yrlvl }}</td>
                                                     <td>{{ $user->department->abbreviation }}</td>
                                                     <td>{{ $user->course->abbreviation }}</td>
-                                                    <td>Fines</td>
+                                                    <td>{{ $user->fines->sum('totalFine') }}</td>
                                                     <td>
                                                         <a href="{{ route('userView', ['id' => $user->id]) }}">
                                                             <i class="bi bi-view-list"></i>
@@ -363,6 +370,16 @@
             })
         </script>
 
+        {{-- Print script --}}
+        <script>
+            document.getElementById("printButton").addEventListener("click", function() {
+                var printContent = document.getElementById("printContent").innerHTML;
+                var originalContent = document.body.innerHTML;
+                document.body.innerHTML = printContent;
+                window.print();
+                document.body.innerHTML = originalContent;
+            });
+        </script>
 
         <!-- Bootstrap core JavaScript-->
         <script src="{{ asset('vendor/jquery/jquery.min.js') }}"></script>

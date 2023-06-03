@@ -213,11 +213,14 @@
 
                 <!-- Begin Page Content -->
                 <div class="container-fluid">
-                    <div class="d-sm-flex-align-item-center justify-content-between mb-4">
+                    <div class="d-sm-flex align-items-center justify-content-between mb-4">
                         <h1 class="h3 mb-0 text-gray-800">Fines</h1>
+                        <button id="printButton" class="btn btn-primary">
+                            <i class="bi bi-printer"></i> Print
+                        </button>
                     </div>
 
-                    <div class="card shadow mb-4">
+                    <div class="card shadow mb-4" id="printContent">
                         <div class="card-header py-3">
                             <h5 class="m-0 font-weight-bold bc-green">Summary of Fines</h5>
                         </div>
@@ -229,6 +232,7 @@
                                         <tr>
                                             <th>Name of Student</th>
                                             <th>Event Name</th>
+                                            <th>Fines</th>
                                             <th>Status</th>
 
                                         </tr>
@@ -236,9 +240,10 @@
                                     <tbody>
                                         @foreach ($fines as $fine)
                                             <tr>
-                                                <td>{{ $fine->firstName }} {{ $fine->lastName }}</td>
-                                                <td>{{ $fine->eventName }}</td>
-                                                <td>{{ $fine->fineStatus }}</td>
+                                                <td class="small-name">{{ $fine->firstName }} {{ $fine->lastName }}</td>
+                                                <td class="small-name">{{ $fine->eventName }}</td>
+                                                <td>{{ $fine->totalFine }}</td>
+                                                <td class="small-name">{{ $fine->fineStatus }}</td>
                                             </tr>
                                         @endforeach
                                     </tbody>
@@ -296,6 +301,17 @@
         </div>
     </div>
 
+    {{-- Print Script --}}
+    <script>
+        document.getElementById("printButton").addEventListener("click", function() {
+            var printContent = document.getElementById("printContent").innerHTML;
+            var originalContent = document.body.innerHTML;
+            document.body.innerHTML = printContent;
+            window.print();
+            document.body.innerHTML = originalContent;
+        });
+    </script>
+    
 
     <!-- Bootstrap core JavaScript-->
     <script src="{{ asset('vendor/jquery/jquery.min.js') }}"></script>

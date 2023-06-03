@@ -19,7 +19,6 @@ use App\Http\Controllers\StudentAttendanceController;
 
 
 
-
 Route::get('/', function () {
     return view('welcome');
 });
@@ -60,7 +59,9 @@ Route::get('event', [EventController::class, 'index'])->name('event');
 Route::post('eventCreate', [EventController::class, 'create'])->name('event.create');
 
 Route::get('fines', [FineController::class , 'index'])->name('fines');
-Route::get('totalFines', [FineController::class, 'totalFines'])->name('totalFines');
+Route::get('fines.store', [FineController::class, 'store'])->name('fines.store');
+// Route::post('fines.store', [FineController::class, 'store'])->name('fines.store');
+
 
 Route::get('attendance/{eventId}', [AttendanceController::class, 'attendance'])->name('attendance');
 
@@ -74,16 +75,16 @@ Route::group(['middleware' => ['auth']], function() {
 
 
 Route::get('admin.events', [AdminController::class, 'fetchEvents'])->name('admin.events');
+
 Route::get('admin.dashboard', [AdminController::class, 'index'])->name('admin.dashboard');
 Route::get('student.dashboard', [StudentController::class, 'index'])->name('student.dashboard');
 
 Route::post('getmanageRole', [ManageRoleController::class, 'update'])->name('getmanageRole');
 
 // Student View
-Route::get('student.fines', [StudentAttendanceController::class, 'index'])->name('student.fines');
+Route::get('student.fines', [StudentController::class, 'indexFine'])->name('student.fines');
 
 Route::get('timeIn/{eventId}', [StudentAttendanceController::class, 'insertIn'])->name('timeIn');
 Route::get('timeOut/{eventId}', [StudentAttendanceController::class, 'insertOut'])->name('timeOut');
 
-
-
+Route::get('activityLogs', [ActivityLogController::class, 'index'])->name('activityLogs');

@@ -5,6 +5,7 @@ namespace App\Models;
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Spatie\Activitylog\Traits\LogsActivity;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Database\Eloquent\SoftDeletes;
@@ -27,7 +28,7 @@ class User extends Authenticatable
     protected $fillable = [
         'firstName',
         'middleName',
-        'lastName', 
+        'lastName',
         'suffix',
         'idNum',
         'password',
@@ -76,7 +77,7 @@ class User extends Authenticatable
     }
     public function attendances()
     {
-        return $this->hasMany(Attendance::class, 'studentId','idnum', );
+        return $this->hasMany(Attendance::class, 'studentId', 'idnum', );
     }
     public function roles()
     {
@@ -86,6 +87,11 @@ class User extends Authenticatable
     {
         return $this->hasMany(Fine::class, 'studentId');
     }
+    public function activityLogs()
+    {
+        return $this->hasMany(ActivityLog::class);
+    }
+
+ 
+
 }
-
-

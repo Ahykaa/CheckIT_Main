@@ -176,16 +176,42 @@
                 <div class="container-fluid">
                     <div class="d-sm-flex align-items center justify-content-between mb-4">
                         <h1 class="h3 mb-0 text-gray-800">Summary of Fines </h1>
+                        <button id="printButton" class="btn btn-primary">
+                            <i class="bi bi-printer"></i> Print
+                        </button>
                     </div>
 
-                    <div class="crad shadow mb-4">
+                    <div class="crad shadow mb-4" id="printContent">
                         <div class="card-header py-4">
                             <h5 class="m-0 font-weight-bold bc-green">Fines Information</h5>
                         </div>
+
                         <div class="card-body">
                             <div class="table-responsive">
                                 <table class="table table-bordered" id="dataTable" width="100%" cellspacing="0">
+                                    <thead>
+                                        <tr>
+                                            <th>Event Name</th>
+                                            <th>Time In </th>
+                                            <th>Time Out</th>
+                                            <th>Fine</th>
+
+
+                                        </tr>
+                                        <tbody>
+                                            @foreach ($fines as $fine)
+                                            <tr>
+                                                <td>{{ $fine->eventName }}</td>
+                                                <td>{{ $fine->timeIn }}</td>
+                                                <td>{{ $fine->timeOut }}</td>
+                                                <td>{{ $fine->totalfine }}</td>
+
+                                            </tr>
+                                        @endforeach
+                                        </tbody>
+                                    </thead>
                                 </table>
+                                <h5>Total Fines: {{ $fines->sum('totalFine') }}</h5>
                             </div>
                         </div>
                     </div>

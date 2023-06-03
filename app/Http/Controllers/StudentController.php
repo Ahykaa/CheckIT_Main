@@ -10,6 +10,7 @@ use Illuminate\Support\Carbon;
 use App\Models\Event;
 use App\Models\Course;
 use App\Models\Attendance;
+use App\Models\Fine;
 use DateTime;
 use DateTimeZone;
 
@@ -18,21 +19,21 @@ class StudentController extends Controller
 {
     public function index()
     {
-        
+
         $users = User::all();
         $currentDateTime = Carbon::now();
 
         $upcomingEvents = DB::table('events')
-        
+
             ->whereDate('eventDate', '>=', $currentDateTime->toDateString())
             ->where(function ($query) use ($currentDateTime) {
                 $query->whereDate('eventDate', '>', $currentDateTime->toDateString())
                     ->orWhere(function ($query) use ($currentDateTime) {
                         $query->whereDate('eventDate', $currentDateTime->toDateString())
                             ->whereTime('eventTimeStart', '>', $currentDateTime->toTimeString());
-                            
+
                     });
-                    
+
             })
             ->orderBy('eventDate')
             ->orderBy('eventTimeStart')
@@ -92,9 +93,26 @@ class StudentController extends Controller
             ->select('events.eventName', 'attendances.timeIn', 'attendances.timeOut')
             ->get();
 
-            
+
         return view('student.dashboard', compact('upcomingEvents', 'ongoingEvent', 'recentEvents', 'users', 'currentDateTime'))->with('json', $data);
     }
-    
+
+    public function indexFine()
+    {
+
+        $userId = auth()->user()->idNum;
+
+        $fines = DB::table('fines')
+            ->join('users', 'fines.studentId', '=', 'users.id')
+            ->join('events', 'fines.eventId', '=', 'events.id')
+            ->join('attendances', 'events.id', '=', 'attendances.eventId')
+            ->where('users.idNum', $userId)
+            ->select('events.eventName', 'fines.timeIn', 'fines.timeOut', 'fines.totalfine')
+            ->get();
+
+        return view('student.fines', compact('fines'));
+    }
+
+
 
 }

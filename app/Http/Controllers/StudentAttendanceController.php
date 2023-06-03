@@ -19,7 +19,7 @@ class StudentAttendanceController extends Controller
     {
 
 
-        return view('student.fines');
+        // return view('student.fines');
     }
 
     public function insertIn(Request $request, $eventId)
@@ -71,8 +71,8 @@ class StudentAttendanceController extends Controller
                         $fine->studentId = Auth::user()->id;
                         $fine->eventId = $eventId;
                         $fine->timeIn = $currentTime->format('H:i');
-                        $fine->totalFine = 0; // Assuming totalFine is calculated later
-                        $fine->fineStatus = 0; // Assuming fineStatus is updated later
+                        $fine->totalFine = 25; // Assuming totalFine is calculated later
+                        $fine->fineStatus = 'Half-day'; // Assuming fineStatus is updated later
                         $fine->save();
 
                         $status = 'Time In Successfully.';

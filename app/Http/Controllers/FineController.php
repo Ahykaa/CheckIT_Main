@@ -3,9 +3,11 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use Illuminate\Support\Carbon;
 use App\Models\Attendance;
 use App\Models\Event;
 use App\Models\Fine;
+use App\Models\User;
 use Auth;
 use DB;
 
@@ -16,50 +18,48 @@ class FineController extends Controller
         $fines = DB::table('fines')
             ->join('users', 'fines.studentId', '=', 'users.id')
             ->join('events', 'fines.eventId', '=', 'events.id')
-            ->select('users.firstName', 'users.lastName', 'events.eventName', 'fines.fineStatus')
+            ->select('users.firstName', 'users.lastName', 'events.eventName', 'fines.totalFine', 'fines.fineStatus')
             ->get();
 
         return view('fines.indexFines', compact('fines'));
     }
     public function store()
     {
+        // Get all users with the role "student"
+    $students = User::where('role', 'student')->get();
+
+    foreach ($students as $student) {
+        // Check attendance for each event
         $events = Event::all();
+
         foreach ($events as $event) {
-            $currentTime = now();
-            $eventTimeEnd = $event->eventDateTimeEnd();
+            $attendance = Attendance::where('studentId', $student->id)
+                ->where('eventId', $event->id)
+                ->first();
 
-            if ($currentTime > $eventTimeEnd) {
-                $attendances = Attendance::where('eventId', $event->id)->get();
+            if (!$attendance) {
+                // Check if the fine record already exists
+                $existingFine = Fine::where('studentId', $student->id)
+                    ->where('eventId', $event->id)
+                    ->exists();
 
-                foreach ($attendances as $attendance) {
-                    $fine = Fine::where('studentId', $attendance->studentId)
-                        ->where('eventId', $attendance->eventId)
-                        ->first();
-
-                    if (!$fine) {
-                        $fine = new Fine();
-                        $fine->studentId = $attendance->studentId;
-                        $fine->eventId = $attendance->eventId;
-                        $fine->timeIn = $attendance->timeIn;
-                        $fine->timeOut = $attendance->timeOut;
-                        $fine->totalFine = 0; // Assuming totalFine is calculated later
-                    }
-
-                    if (!$attendance->timeOut) {
-                        $attendance->timeOut = $eventTimeEnd;
-                        $fine->timeOut = $eventTimeEnd;
-                        $fine->totalFine = 50;
-                        // $fine->totalFine = calculateFine($attendance, $event); // Implement your own fine calculation logic
-                    }
-
-                    $fine->fineStatus = 'Absent';
+                if (!$existingFine) {
+                    // Create a fine record
+                    $fine = new Fine();
+                    $fine->studentId = $student->id;
+                    $fine->eventId = $event->id;
+                    $fine->timeIn = '00:00:00';
+                    $fine->timeOut = '00:00:00';
+                    $fine->totalFine = 50;
+                    $fine->fineStatus = 'absent';
                     $fine->save();
-                    $attendance->save();
                 }
             }
         }
-
-        return redirect()->route('fines.indexFines');
     }
+    
+    return redirect()->route('fines');
+    }
+
 
 }

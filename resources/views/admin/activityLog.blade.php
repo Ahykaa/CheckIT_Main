@@ -207,7 +207,7 @@
 
                 </nav>
                 <!-- End of Topbar -->
-                <!-- /.container-fluid -->
+
                 {{-- Main Content --}}
                 <div class="container-fluid">
                     <div class="d-sm-flex-align-item-center justify-content-between mb-4">
@@ -222,7 +222,7 @@
                                 <table class="table table-bordere" id="dataTable" width="100%" cellspacing="0">
                                     <thead>
                                         <th>Name</th>
-                                        <th>Role</th>
+                                        <th>Postition</th>
                                         <th>Date</th>
                                         <th>Time</th>
                                         <th>Action</th>

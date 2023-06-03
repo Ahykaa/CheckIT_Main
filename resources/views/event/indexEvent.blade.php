@@ -231,7 +231,7 @@
                             @if (session('success') && session('form') === 'event')
                                 <div class="alert alert-success">{{ session('success') }}</div>
                             @endif
-                            <form action="{{ route('event.create') }}" method="POST">
+                            <form for="action" action="{{ route('event.create') }}" method="POST">
                                 @csrf
                                 <div class="form-group row">
                                     <div class="col-sm-6 mb-3 mb-sm-0">

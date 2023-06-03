@@ -17,4 +17,14 @@ class Event extends Model
     {
         return $this->hasMany(Fine::class, 'eventId');
     }
+
+    public function eventDateTimeEnd()
+    {
+        if ($this->startDateTime && $this->duration) {
+            return $this->startDateTime->addHours($this->duration);
+        }
+
+        return null; // or handle the case when startDateTime or duration is null
+    }
+
 }

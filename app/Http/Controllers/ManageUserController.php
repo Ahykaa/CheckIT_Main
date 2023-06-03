@@ -6,21 +6,24 @@ use Illuminate\Http\Request;
 use App\Models\User;
 use App\Models\Course;
 use App\Models\Department;
+use App\Models\Fine;
 use DB;
 
 class ManageUserController extends Controller
 {
     public function index()
     {
-        $users = User::with('course', 'department')->get();
+        $users = User::with('course', 'department', 'fines')->where('role', 'student')->get();
         // dd($users);
         $departments = Department::all();
         $courses = Course::all();
-
+        $fines = Fine::all();
+        // dd($fines);
         return view('admin.manageUser', [
             'users' => $users,
             'departments' => $departments,
-            'courses' => $courses
+            'courses' => $courses,
+            'fines' => $fines
         ]);
     }
     public function viewUser($id)
